@@ -30,6 +30,14 @@ to fork, but have not yet been validated end-to-end with real
 regenerations across multiple agents. Expect rough edges in the first
 runs and expect those rough edges to inform v0.2.
 
+## See it built
+
+The [`product-blueprints-examples`](https://github.com/EmilioCarrion/product-blueprints-examples) repo collects real regenerations from this library, hosted on GitHub Pages.
+
+- **[Mòs](https://emiliocarrion.github.io/product-blueprints-examples/restaurant-website/mos/dist/)** — a fictional Mediterranean bistro in Valencia. From the [`restaurant-website`](./blueprints/restaurant-website) blueprint. Codex CLI + GPT-5, run #2.
+
+If you regenerate a blueprint and want to share the result, the gallery repo accepts PRs.
+
 ### Coming soon
 
 | Blueprint | What it produces |
