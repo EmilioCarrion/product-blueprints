@@ -1,0 +1,18 @@
+# Site-level configuration.
+# Defines the canonical production URL of this site.
+# All canonical tags, Open Graph URLs, JSON-LD URLs, and sitemap entries
+# must derive from `site_url`. The agent must NOT hardcode example.com or
+# similar in templates — read this value and use it everywhere.
+
+site_url: "https://mos.example"
+
+# When site_url is a *.example domain (placeholder), the agent should:
+#   1. Use it consistently for all canonicals, OG, sitemap, JSON-LD.
+#   2. Note in the regeneration report that the site is deployed against a
+#      placeholder domain and the operator must replace site_url before
+#      production.
+
+# Optional: organization / brand-level metadata that does not belong in
+# restaurant.yaml.
+# default_og_image: "/gallery/hero-home.webp"
+# twitter_handle: null

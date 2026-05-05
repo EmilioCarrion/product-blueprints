@@ -1,0 +1,14 @@
+# Third-party integrations for Writing for Engineers.
+
+checkout:
+  provider: stripe
+  destinations:
+    self-paced: "https://buy.stripe.com/example_self_paced"
+    cohort: "https://buy.stripe.com/example_cohort"
+  consent_required: false
+
+analytics:
+  provider: plausible
+  domain: "writingforengineers.example"
+  script_src: "https://plausible.io/js/script.js"
+  consent_required: false

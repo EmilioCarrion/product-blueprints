@@ -1,0 +1,7 @@
+# Site-level configuration.
+
+site_url: "https://writingforengineers.example"
+
+default_og_image: "/og-image.png"
+
+twitter_handle: "@linpark_example"

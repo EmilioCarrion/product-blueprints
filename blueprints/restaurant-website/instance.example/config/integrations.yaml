@@ -1,0 +1,44 @@
+# Third-party integrations active for this instance.
+# The agent must read species/integrations/*.md for the contract of each
+# provider listed here.
+
+reservations:
+  provider: covermanager
+  # Replace with the real CoverManager restaurant_id before going live.
+  # For the v1 experiment with a fictional restaurant, the agent uses this
+  # placeholder and the site renders the embed pointing to it; the embed
+  # will not function (CoverManager will return a 'not found' page inside
+  # the iframe) but the integration mechanics, fallbacks and consent gate
+  # are exercised.
+  restaurant_id: "mos-demo"
+  default_locale: es
+  locales_supported: [es, en]
+  consent_required: true
+
+maps:
+  provider: osm-carto
+  style: voyager           # alternatives: dark-matter | positron
+  zoom: 16
+  consent_required: true
+
+forms:
+  contact:
+    provider: tally
+    # Same caveat as reservations: placeholder ID; the form will not load
+    # data, but the gate, fallback and i18n routing are exercised.
+    form_id: "mos-contact-demo"
+    height_px: 640
+    consent_required: true
+
+stock_photos:
+  provider: pixabay
+  # API key passed via PIXABAY_API_KEY env var, not in the repo.
+  # If unset at build time, the agent falls back to placeholder colored
+  # blocks and reports the limitation in dna-gaps.md.
+  cache_dir: instance/.generated/gallery
+  output_format: webp
+  responsive_widths: [800, 1200, 1800, 2400]
+
+analytics:
+  # Out of scope v1.
+  enabled: false

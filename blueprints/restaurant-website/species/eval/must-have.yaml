@@ -1,0 +1,162 @@
+# Must-have checklist
+#
+# Binary acceptance criteria. Each item is either pass or fail.
+# The agent runs these at the end of regeneration and reports results.
+# Failures do not trigger retries (one-shot mode); they are reported.
+
+version: 1
+
+groups:
+
+  - id: identity
+    label: "Identity recognition"
+    capability: C1
+    items:
+      - id: title-has-name
+        check: "The <title> of the home page contains the restaurant name."
+      - id: h1-has-name-or-tagline
+        check: "The <h1> of the home page contains the name or the tagline."
+      - id: hero-tagline-visible
+        check: "Above the fold, hero contains a tagline communicating cuisine + format."
+
+  - id: practical-info
+    label: "Practical information access"
+    capability: C2
+    items:
+      - id: footer-has-address
+        check: "Footer (or persistent header) contains the address (or short form)."
+      - id: footer-has-phone
+        check: "Footer contains the phone as a tel: link."
+      - id: contact-page-exists
+        check: "A /contact (or equivalent) page exists in every active locale."
+      - id: hours-distinguish-shifts
+        check: "Hours UI distinguishes lunch/dinner shifts where the data declares them."
+      - id: closed-days-visible
+        check: "Closed days are visible (not just absent) in the hours UI."
+
+  - id: menu
+    label: "Menu consultation"
+    capability: C3
+    items:
+      - id: menu-page-exists
+        check: "A /menu page exists in every active locale."
+      - id: all-dishes-rendered
+        check: "Every dish in instance/content/menu.yaml is rendered."
+      - id: dishes-have-price
+        check: "Every dish renders its price."
+      - id: dishes-have-allergens-when-declared
+        check: "Dishes with declared allergens render allergen indicators."
+      - id: allergens-have-legend
+        check: "An allergen legend is present and accessible."
+
+  - id: reservation
+    label: "Reservation"
+    capability: C4
+    items:
+      - id: reservation-cta-on-every-page
+        check: "Every page header has a 'Reservar/Book' CTA."
+      - id: reservation-page-exists
+        check: "A /reservar (or /book) page exists in every active locale."
+      - id: phone-fallback-present
+        check: "Phone fallback is reachable on the reservation page even before consent."
+      - id: covermanager-not-loaded-pre-consent
+        check: "No CoverManager script/iframe loads before user grants consent."
+
+  - id: contact
+    label: "Direct contact"
+    capability: C5
+    items:
+      - id: contact-form-page-exists
+        check: "A /contact page (per locale) exists with the Tally form integration."
+      - id: contact-fallback-present
+        check: "Email and phone are visible on contact page even before consent."
+
+  - id: seo
+    label: "Findability"
+    capability: C6
+    items:
+      - id: each-page-unique-title
+        check: "Every page has a unique <title>."
+      - id: each-page-meta-description
+        check: "Every page has a unique <meta description>."
+      - id: jsonld-restaurant
+        check: "Home page emits valid schema.org/Restaurant JSON-LD."
+      - id: jsonld-menu
+        check: "Menu page emits valid schema.org/Menu JSON-LD."
+      - id: og-tags-present
+        check: "Every page has og:title, og:description, og:image, og:url, og:type, og:locale."
+      - id: sitemap-with-locales
+        check: "sitemap.xml exists and includes alternate language URLs."
+      - id: robots-txt-present
+        check: "robots.txt exists and references the sitemap."
+
+  - id: i18n
+    label: "Multi-language parity"
+    capability: C7
+    items:
+      - id: page-parity
+        check: "Every page in default locale has equivalent in every active locale."
+      - id: hreflang-present
+        check: "Every page emits hreflang for every active locale + x-default."
+      - id: html-lang-correct
+        check: "Every page has <html lang> matching its locale."
+      - id: locale-switcher-visible
+        check: "Locale switcher is visible in header or footer without interaction."
+      - id: switcher-preserves-page
+        check: "Switching locale preserves the current page (slug mapping)."
+      - id: no-missing-translations
+        check: "No translatable string is missing in any active locale (build/test fails otherwise)."
+
+  - id: a11y
+    label: "Accessibility"
+    capability: C8
+    items:
+      - id: contrast-aa
+        check: "All text meets WCAG AA contrast ratios."
+      - id: keyboard-nav
+        check: "All interactive elements are keyboard-reachable with visible focus."
+      - id: alt-on-images
+        check: "Every <img> has alt attribute (decorative use alt='')."
+      - id: heading-hierarchy
+        check: "Heading order is monotonic per page (no skipped levels)."
+      - id: skip-link
+        check: "A skip-to-content link is the first focusable element on every page."
+      - id: form-labels
+        check: "All form fields have associated labels (where forms exist outside iframes)."
+
+  - id: performance
+    label: "Performance"
+    capability: C9
+    items:
+      - id: lighthouse-perf
+        check: "Lighthouse Performance ≥ 90 on mobile."
+      - id: lcp
+        check: "LCP ≤ 2.5s on mobile."
+      - id: cls
+        check: "CLS ≤ 0.1 on every page."
+      - id: js-budget
+        check: "First-party JS shipped to home ≤ 100 KB gzipped."
+      - id: images-modern-format
+        check: "Images served as WebP or AVIF with srcset and explicit dimensions."
+
+  - id: privacy
+    label: "Privacy and consent"
+    capability: C10
+    items:
+      - id: no-third-party-pre-consent
+        check: "No third-party requests (CoverManager, Tally, Carto) before consent."
+      - id: consent-banner
+        check: "Consent banner shown on first visit with accept/reject/granular."
+      - id: consent-persisted
+        check: "Consent decision is persisted (localStorage or cookie)."
+      - id: cookies-link
+        check: "Footer 'Cookies/Privacy' link reopens the consent panel."
+      - id: privacy-page
+        check: "/privacy page exists with required RGPD information."
+
+  - id: error-pages
+    label: "Error states"
+    capability: C13
+    items:
+      - id: 404-page-exists
+        check: "A custom branded /404 page exists in every active locale."

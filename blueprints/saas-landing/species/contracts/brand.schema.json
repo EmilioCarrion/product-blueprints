@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mos.local/schemas/brand.schema.json",
+  "title": "Brand tokens",
+  "description": "Schema for the brand tokens DERIVED by the agent from instance/brand.md. The agent writes this file at instance/.generated/brand.tokens.yaml on first run. Subsequent runs reuse it. The source of truth for the brand is the prose in instance/brand.md; tokens are a coherence cache.",
+  "type": "object",
+  "required": ["palette", "typography", "spacing", "radius"],
+  "properties": {
+    "derived_from": {
+      "type": "string",
+      "description": "Path to the source file (instance/brand.md) and a hash of its contents at derivation time. Used to detect when re-derivation is needed.",
+      "examples": ["instance/brand.md@sha256:..."]
+    },
+    "derived_at": { "type": "string", "format": "date-time" },
+    "derived_by": {
+      "type": "object",
+      "properties": {
+        "agent": { "type": "string" },
+        "model": { "type": "string" }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": ["surface", "text", "primary"],
+      "properties": {
+        "surface": {
+          "type": "object",
+          "required": ["base", "raised"],
+          "properties": {
+            "base": { "$ref": "#/$defs/hex" },
+            "raised": { "$ref": "#/$defs/hex" },
+            "sunken": { "$ref": "#/$defs/hex" }
+          }
+        },
+        "text": {
+          "type": "object",
+          "required": ["primary", "secondary"],
+          "properties": {
+            "primary": { "$ref": "#/$defs/hex" },
+            "secondary": { "$ref": "#/$defs/hex" },
+            "muted": { "$ref": "#/$defs/hex" },
+            "on_primary": { "$ref": "#/$defs/hex" }
+          }
+        },
+        "primary": {
+          "type": "object",
+          "required": ["base"],
+          "properties": {
+            "base": { "$ref": "#/$defs/hex" },
+            "hover": { "$ref": "#/$defs/hex" }
+          }
+        },
+        "accent": {
+          "type": "object",
+          "properties": {
+            "base": { "$ref": "#/$defs/hex" }
+          }
+        },
+        "border": { "$ref": "#/$defs/hex" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["display", "body"],
+      "properties": {
+        "display": {
+          "type": "object",
+          "required": ["family", "weight"],
+          "properties": {
+            "family": { "type": "string", "description": "CSS font-family stack" },
+            "weight": { "type": "integer" },
+            "letter_spacing": { "type": "string" },
+            "google_fonts_url": { "type": "string" }
+          }
+        },
+        "body": {
+          "type": "object",
+          "required": ["family"],
+          "properties": {
+            "family": { "type": "string" },
+            "weight_regular": { "type": "integer" },
+            "weight_bold": { "type": "integer" },
+            "google_fonts_url": { "type": "string" }
+          }
+        },
+        "scale": {
+          "type": "object",
+          "description": "Type scale tokens. Keys are size names (e.g. xs, sm, base, lg, xl, 2xl, 3xl) mapped to CSS rem values.",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "description": "Spacing scale. Recommended: powers-of-2 base.",
+      "properties": {
+        "base_unit_px": { "type": "integer", "enum": [4, 8] }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "properties": {
+        "sm": { "type": "string" },
+        "md": { "type": "string" },
+        "lg": { "type": "string" },
+        "full": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+    }
+  }
+}

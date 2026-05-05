@@ -1,0 +1,89 @@
+# Restaurant practical data
+# Validated against species/contracts/restaurant.schema.json
+# Translatable strings are objects with one entry per active locale.
+
+name: Mòs
+
+tagline:
+  es: "Bistró mediterráneo de barrio en el corazón de Ruzafa."
+  en: "Mediterranean neighborhood bistro in the heart of Ruzafa."
+
+cuisine:
+  - Mediterranean
+  - Spanish
+  - Valencian
+
+format: bistro
+
+price_range: "€€"
+
+address:
+  street: "Carrer de Cadis, 38"
+  postal_code: "46006"
+  city: "València"
+  region: "Comunitat Valenciana"
+  country: "ES"
+  neighborhood:
+    es: "Ruzafa"
+    en: "Ruzafa"
+  geo:
+    lat: 39.4632
+    lon: -0.3756
+
+contact:
+  phone: "+34961112233"
+  email: "hola@mos.example"
+  social:
+    instagram: "https://instagram.com/mos.example"
+
+hours:
+  - days: [tuesday, wednesday, thursday]
+    shifts:
+      - label:
+          es: "Comidas"
+          en: "Lunch"
+        open: "13:30"
+        close: "16:00"
+      - label:
+          es: "Cenas"
+          en: "Dinner"
+        open: "20:30"
+        close: "23:30"
+  - days: [friday, saturday]
+    shifts:
+      - label:
+          es: "Comidas"
+          en: "Lunch"
+        open: "13:30"
+        close: "16:30"
+      - label:
+          es: "Cenas"
+          en: "Dinner"
+        open: "20:30"
+        close: "00:00"
+  - days: [sunday]
+    shifts:
+      - label:
+          es: "Comidas"
+          en: "Lunch"
+        open: "13:30"
+        close: "16:00"
+  # Monday closed (no entry)
+
+closed_dates:
+  - from: "2026-08-10"
+    to: "2026-08-24"
+    reason:
+      es: "Vacaciones de verano"
+      en: "Summer break"
+
+capacity:
+  seats_total: 38
+  seats_terrace: 0
+  private_room: false
+  private_room_capacity: 0
+
+amenities:
+  - vegetarian-friendly
+  - wine-pairing
+  - wheelchair-accessible

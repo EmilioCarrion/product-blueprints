@@ -1,0 +1,18 @@
+# Third-party integrations for NorthLatitude 2027.
+
+registration:
+  provider: tito
+  url: "https://ti.to/northlatitude/2027"
+  embed_mode: link
+  consent_required: false
+
+maps:
+  provider: openstreetmap
+  tile_style: voyager
+  consent_required: true
+
+analytics:
+  provider: plausible
+  domain: "northlatitude.example"
+  script_src: "https://plausible.io/js/script.js"
+  consent_required: false

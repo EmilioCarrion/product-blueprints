@@ -1,0 +1,44 @@
+# i18n configuration for this instance.
+# The species references this file for: which locales are active,
+# what is the default, what URL strategy to use.
+
+locales:
+  - es
+  - en
+
+default: es
+
+# Behavior when a translatable string is missing for a non-default locale.
+# Options: 'fallback' (use default locale string) | 'fail' (build error).
+# Recommended: 'fail' for required content (validated by schema), 'fallback' for optional.
+fallback_strategy: fail
+
+# URL strategy.
+# Options:
+#   prefix       — /es/menu, /en/menu (recommended, used by Astro i18n)
+#   subdomain    — es.mos.example, en.mos.example (out of scope v1)
+#   domain       — separate TLDs (out of scope v1)
+url_strategy: prefix
+
+# When the user visits the bare root '/', what happens?
+# Options:
+#   redirect_default     — always redirect to /{default}/
+#   redirect_accept_lang — sniff Accept-Language header (requires server-side; not pure static)
+#   show_picker          — render a language picker page
+# v1: redirect_default (compatible with static hosting).
+root_strategy: redirect_default
+
+# Which locales each integration supports natively.
+# Used by the agent to decide whether to pass locale to the third-party widget
+# or fall back to default.
+integration_locale_support:
+  reservations:
+    es: true
+    en: true
+  forms:
+    es: true
+    en: true
+  maps:
+    # Map tile labels are language-neutral (local language). Marker popups use site locale.
+    es: true
+    en: true

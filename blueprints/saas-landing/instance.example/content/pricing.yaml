@@ -1,0 +1,110 @@
+# Pricing data for Loomspark
+# Validated against species/contracts/pricing.schema.json
+
+currency: USD
+
+billing_periods: [monthly, annual]
+default_period: annual
+
+annual_discount_note:
+  en: "Save 20% billed annually"
+
+plans:
+
+  - id: free
+    name:
+      en: "Solo"
+    tagline:
+      en: "For individual on-call engineers exploring Loomspark."
+    free: true
+    cta:
+      label:
+        en: "Start free"
+      destination: "https://app.loomspark.example/signup?plan=solo"
+    features:
+      - text:
+          en: "1 user"
+      - text:
+          en: "1 integration"
+      - text:
+          en: "10 incidents per month"
+      - text:
+          en: "Community support"
+
+  - id: team
+    name:
+      en: "Team"
+    tagline:
+      en: "For engineering teams with active on-call rotations."
+    price:
+      monthly: 24
+      annual_monthly_equivalent: 19
+    recommended: true
+    cta:
+      label:
+        en: "Start 14-day trial"
+      destination: "https://app.loomspark.example/signup?plan=team"
+    features:
+      - text:
+          en: "Up to 25 users"
+      - text:
+          en: "Unlimited integrations"
+      - text:
+          en: "Unlimited incidents"
+      - text:
+          en: "Runbook library + Slack surfacing"
+      - text:
+          en: "Auto-generated timelines"
+      - text:
+          en: "Email + Slack support"
+
+  - id: scale
+    name:
+      en: "Scale"
+    tagline:
+      en: "For larger teams with compliance needs."
+    price:
+      monthly: 64
+      annual_monthly_equivalent: 51
+    cta:
+      label:
+        en: "Start 14-day trial"
+      destination: "https://app.loomspark.example/signup?plan=scale"
+    features:
+      - text:
+          en: "Up to 200 users"
+      - text:
+          en: "Everything in Team, plus:"
+      - text:
+          en: "SAML SSO"
+      - text:
+          en: "SOC 2 audit logs"
+      - text:
+          en: "99.95% SLA"
+      - text:
+          en: "Dedicated CSM"
+
+  - id: enterprise
+    name:
+      en: "Enterprise"
+    tagline:
+      en: "For organizations with custom requirements."
+    contact_only: true
+    cta:
+      label:
+        en: "Talk to sales"
+      destination: "https://cal.com/loomspark/sales-call"
+    features:
+      - text:
+          en: "Unlimited users"
+      - text:
+          en: "Self-hosted option"
+      - text:
+          en: "Custom SLA"
+      - text:
+          en: "Onboarding workshops"
+      - text:
+          en: "InfoSec review support"
+
+footnote:
+  en: "Prices in USD per user per month. All plans include a 14-day trial of paid features. No credit card required to start."

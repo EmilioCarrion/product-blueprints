@@ -1,0 +1,240 @@
+# Menu data
+# Validated against species/contracts/menu.schema.json
+#
+# Carta corta y rotativa. Algunos platos siempre están (arroz al horno,
+# croquetas, pulpo). Otros entran y salen. Esta es la carta de primavera 2026.
+
+version: "primavera-2026"
+currency: EUR
+tax_included: true
+
+categories:
+
+  - id: para-empezar
+    name:
+      es: "Para empezar"
+      en: "To start"
+    dishes:
+      - id: almendras
+        name:
+          es: "Almendras Marcona fritas"
+          en: "Fried Marcona almonds"
+        description:
+          es: "Almendras Marcona del Maestrat, fritas en aceite de oliva, sal en escamas."
+          en: "Marcona almonds from Maestrat, fried in olive oil, flaky salt."
+        price: 5
+        allergens: [nuts]
+        availability: always
+
+      - id: anchoa
+        name:
+          es: "Anchoa de Santoña sobre tostada"
+          en: "Cantabrian anchovy on toast"
+        description:
+          es: "Anchoa de Santoña en aceite, sobre pan tostado con tomate y aceite de la Sierra de Espadán."
+          en: "Cantabrian anchovy in oil, on toasted bread with tomato and olive oil from Sierra de Espadán."
+        price: 7.5
+        allergens: [fish, gluten]
+
+      - id: olivas
+        name:
+          es: "Olivas marinadas de la casa"
+          en: "House marinated olives"
+        description:
+          es: "Olivas trencades de Cherta con cítrico, hinojo y comino."
+          en: "Cracked Cherta olives with citrus, fennel and cumin."
+        price: 4.5
+        tags: [vegan, vegetarian]
+
+  - id: para-compartir
+    name:
+      es: "Para compartir"
+      en: "To share"
+    dishes:
+      - id: esgarraet
+        name:
+          es: "Esgarraet"
+          en: "Esgarraet"
+        description:
+          es: "Pimiento rojo asado, bacalao desmigado, ajo y aceite. Servido con pan tostado."
+          en: "Roasted red pepper, shredded salt cod, garlic and olive oil. Served with toasted bread."
+        price: 9
+        allergens: [fish, gluten]
+
+      - id: alcachofas
+        name:
+          es: "Alcachofas a la brasa"
+          en: "Grilled artichokes"
+        description:
+          es: "Alcachofas de Benicarló a la brasa, romesco de la casa."
+          en: "Benicarló artichokes grilled over coals, house romesco."
+        price: 12
+        allergens: [nuts]
+        tags: [vegetarian, signature]
+        availability: seasonal
+
+      - id: croquetas
+        name:
+          es: "Croquetas de bacalao"
+          en: "Salt cod croquettes"
+        description:
+          es: "Croquetas cremosas de bacalao y puerro. Cuatro unidades."
+          en: "Creamy salt cod and leek croquettes. Four pieces."
+        price: 9
+        allergens: [milk, gluten, fish]
+        tags: [signature]
+
+      - id: ensaladilla
+        name:
+          es: "Ensaladilla de gamba roja"
+          en: "Red prawn ensaladilla"
+        description:
+          es: "Ensaladilla rusa con gamba roja de Dénia y mayonesa de su cabeza."
+          en: "Russian salad with Dénia red prawn and prawn-head mayonnaise."
+        price: 14
+        allergens: [eggs, crustaceans, mustard]
+
+  - id: arroces
+    name:
+      es: "Arroces"
+      en: "Rices"
+    description:
+      es: "Todos los arroces se hacen por encargo (35-40 minutos). Mínimo dos personas, salvo el de la casa."
+      en: "All rices are made to order (35-40 minutes). Minimum two diners, except the house rice."
+    dishes:
+      - id: arroz-horno
+        name:
+          es: "Arròs al forn"
+          en: "Arròs al forn"
+        description:
+          es: "Arroz al horno con garbanzos, costillas, butifarra y patata. Para dos."
+          en: "Oven-baked rice with chickpeas, pork ribs, butifarra and potato. For two."
+        price:
+          amount: 38
+          unit:
+            es: "para 2 personas"
+            en: "for 2 people"
+        tags: [signature]
+
+      - id: arroz-meloso
+        name:
+          es: "Arroz meloso de bogavante"
+          en: "Lobster meloso rice"
+        description:
+          es: "Arroz meloso con bogavante, fumet de la casa y azafrán. Para dos."
+          en: "Soupy rice with lobster, house fumet and saffron. For two."
+        price:
+          amount: 56
+          unit:
+            es: "para 2 personas"
+            en: "for 2 people"
+        allergens: [crustaceans]
+
+      - id: arroz-temporada
+        name:
+          es: "Arroz de temporada"
+          en: "Seasonal rice"
+        description:
+          es: "Pregunta al equipo. Cambia cada semana según el mercado y la huerta."
+          en: "Ask us. Changes weekly with the market and the garden."
+        price:
+          amount: 42
+          unit:
+            es: "para 2 personas"
+            en: "for 2 people"
+        availability: rotating
+
+  - id: del-mar-y-la-tierra
+    name:
+      es: "Del mar y de la tierra"
+      en: "Sea and land"
+    dishes:
+      - id: pulpo
+        name:
+          es: "Pulpo a la brasa"
+          en: "Grilled octopus"
+        description:
+          es: "Pulpo a la brasa sobre puré de patata ahumada, pimentón de la Vera."
+          en: "Grilled octopus over smoked potato purée, La Vera paprika."
+        price: 22
+        allergens: [molluscs]
+        tags: [signature]
+
+      - id: cordero
+        name:
+          es: "Cordero lechal de Albarracín"
+          en: "Albarracín milk-fed lamb"
+        description:
+          es: "Paletilla de cordero lechal de la Sierra de Albarracín, asada a baja temperatura, jugo de sus huesos. Patatas panaderas."
+          en: "Slow-roasted milk-fed lamb shoulder from Sierra de Albarracín, bone jus. Baker's potatoes."
+        price: 28
+
+      - id: presa-iberica
+        name:
+          es: "Presa ibérica a la brasa"
+          en: "Grilled Iberian pork presa"
+        description:
+          es: "Presa ibérica de bellota, brasa de encina, pimientos de Padrón."
+          en: "Acorn-fed Iberian pork presa, holm oak coals, Padrón peppers."
+        price: 24
+
+      - id: pescado-dia
+        name:
+          es: "Pescado del día de la lonja"
+          en: "Fish of the day"
+        description:
+          es: "Lo que ha llegado de la lonja esa mañana, a la brasa o al horno según pieza. Pregunta."
+          en: "Whatever arrived from the market that morning, grilled or roasted depending on the piece. Ask us."
+        price:
+          amount: 0
+          unit:
+            es: "según mercado"
+            en: "market price"
+        allergens: [fish]
+        availability: rotating
+
+  - id: postres
+    name:
+      es: "Postres"
+      en: "Desserts"
+    dishes:
+      - id: torrija
+        name:
+          es: "Torrija caramelizada"
+          en: "Caramelised torrija"
+        description:
+          es: "Brioche empapado en leche de canela, caramelizado, helado de nata."
+          en: "Brioche soaked in cinnamon milk, caramelised, cream ice cream."
+        price: 7
+        allergens: [milk, eggs, gluten]
+
+      - id: chocolate
+        name:
+          es: "Chocolate, aceite, sal"
+          en: "Chocolate, olive oil, salt"
+        description:
+          es: "Crémoso de chocolate negro 70%, aceite de oliva virgen extra, escamas de sal."
+          en: "70% dark chocolate cremoso, extra virgin olive oil, salt flakes."
+        price: 6.5
+        allergens: [milk]
+        tags: [vegetarian]
+
+      - id: temporada
+        name:
+          es: "Postre de temporada"
+          en: "Seasonal dessert"
+        description:
+          es: "Cambia con la fruta. Pregunta."
+          en: "Changes with the fruit. Ask us."
+        price: 7
+        availability: rotating
+
+notes:
+  es: |
+    Carta corta y rotativa, cambia cada estación. Algunos platos siempre están,
+    otros van y vienen. Si tienes alergias o intolerancias, dínoslo y
+    adaptamos lo que podamos. Precios con IVA incluido.
+  en: |
+    Short, rotating menu, changes each season. Some dishes are always here,
+    others come and go. If you have allergies or intolerances, tell us and
+    we will adapt what we can. Prices include VAT.

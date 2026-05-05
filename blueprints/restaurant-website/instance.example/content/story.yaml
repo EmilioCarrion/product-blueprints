@@ -1,0 +1,124 @@
+# Story / About content
+# Used by the story page (/{locale}/historia | /{locale}/about).
+# Translatable strings are objects with one entry per active locale.
+
+title:
+  es: "Historia"
+  en: "About"
+
+intro:
+  es: |
+    Mòs abrió en Ruzafa en 2023. La idea era sencilla: cocina mediterránea
+    de mercado, en un comedor pequeño y oscuro, con velas en las mesas y la
+    luz justa para ver lo que comes. Llevamos tres años intentando que esa
+    sencillez no se nos complique.
+  en: |
+    Mòs opened in Ruzafa in 2023. The idea was simple: market-driven
+    Mediterranean cooking, in a small dim dining room, with candles on the
+    tables and just enough light to see what you eat. We have spent three
+    years trying to keep that simplicity from getting complicated.
+
+sections:
+
+  - id: nombre
+    heading:
+      es: "El nombre"
+      en: "The name"
+    body:
+      es: |
+        *Mòs* es bocado en valenciano. Lo elegimos porque era la palabra
+        exacta. No queríamos una metáfora bonita ni un nombre con historia
+        familiar — queríamos la palabra literal de aquello que ofrecemos.
+
+        Cuando alguien dice *fer un mos* en València no está proponiendo
+        cenar de gala. Está proponiendo hacer una pausa: sentarse, comer
+        algo bien hecho, charlar. Esa es la idea.
+      en: |
+        *Mòs* means *bite* or *mouthful* in Valencian. We chose it because
+        it was the exact word. We didn't want a pretty metaphor or a name
+        with family history — we wanted the literal word for what we
+        offer.
+
+        When someone in València says *fer un mos*, they aren't proposing
+        a fancy dinner. They are proposing a pause: to sit down, to eat
+        something well-made, to talk. That is the idea.
+
+  - id: cocina
+    heading:
+      es: "Cocina"
+      en: "The kitchen"
+    body:
+      es: |
+        La carta cambia con las estaciones y, dentro de las estaciones, con
+        lo que llega cada semana. Trabajamos con un puñado de proveedores
+        pequeños: las verduras vienen de la huerta de l'Horta Nord, el
+        pescado de la lonja de València y de Dénia, el cordero de la Sierra
+        de Albarracín, el ibérico de Extremadura. El aceite es de Castellón.
+        El vino, mayoritariamente, de aquí cerca.
+
+        Algunos platos siempre están en la carta: el arròs al forn, las
+        croquetas de bacalao, el pulpo a la brasa. Otros van y vienen.
+        Lo que no hacemos es cocina de autor: somos cocina de mercado.
+        La diferencia es importante para nosotros.
+      en: |
+        The menu changes with the seasons and, within the seasons, with
+        what arrives each week. We work with a handful of small suppliers:
+        vegetables from the L'Horta Nord market gardens, fish from the
+        València and Dénia fish markets, lamb from Sierra de Albarracín,
+        Iberian pork from Extremadura. The olive oil is from Castellón.
+        The wine, mostly, from nearby.
+
+        A few dishes are always on the menu: the arròs al forn, the salt
+        cod croquettes, the grilled octopus. Others come and go. What we
+        don't do is *cocina de autor* (chef-driven cuisine): we do market
+        cooking. The distinction matters to us.
+
+  - id: comedor
+    heading:
+      es: "El comedor"
+      en: "The dining room"
+    body:
+      es: |
+        Treinta y ocho asientos. Mesas de madera oscura, cerámica de un
+        alfarero de l'Alcúdia, sillas de enea. La luz no llega del techo,
+        llega de las mesas. La música suena por debajo de la conversación.
+        Cuando la sala está llena, casi no se oye, y eso está bien.
+
+        No reservamos para grupos de más de ocho en sala —el espacio no
+        da. Para eventos privados o grupos grandes, escríbenos.
+      en: |
+        Thirty-eight seats. Dark wooden tables, ceramics from a potter in
+        L'Alcúdia, woven seagrass chairs. The light doesn't come from the
+        ceiling, it comes from the tables. The music plays below the
+        conversation. When the room is full, you can barely hear it, and
+        that's fine.
+
+        We don't book groups larger than eight in the dining room — the
+        space won't take it. For private events or large groups, write
+        to us.
+
+  - id: barrio
+    heading:
+      es: "El barrio"
+      en: "The neighbourhood"
+    body:
+      es: |
+        Estamos en Ruzafa, en una calle tranquila a dos manzanas del
+        Mercat Central de Ruzafa. La mayoría de nuestros clientes son
+        del barrio o de barrios cercanos. Algunos vienen cada dos
+        semanas y saben qué arroz van a pedir antes de sentarse.
+
+        Si no eres del barrio, también estás en casa. Solo tarda un
+        rato más reconocer a quién saludar.
+      en: |
+        We're in Ruzafa, on a quiet street two blocks from the Mercat
+        Central de Ruzafa. Most of our regulars come from the
+        neighbourhood or nearby. Some come every couple of weeks and
+        know which rice they want before they sit down.
+
+        If you're not from around here, you're still at home. It just
+        takes a bit longer to recognise who to nod to.
+
+closing_cta:
+  es: "Reserva tu mesa"
+  en: "Book a table"

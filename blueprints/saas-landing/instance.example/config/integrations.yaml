@@ -1,0 +1,14 @@
+# Third-party integrations for Loomspark.
+
+analytics:
+  provider: plausible
+  domain: "loomspark.example"
+  script_src: "https://plausible.io/js/script.js"
+  consent_required: false
+
+demo_booking:
+  enabled: true
+  provider: cal-com
+  destination: "https://cal.com/loomspark/demo-15min"
+  embed_mode: link
+  consent_required: false

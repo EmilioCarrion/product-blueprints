@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://info-product-landing.blueprints/schemas/social-proof.schema.json",
+  "title": "Social proof",
+  "description": "Testimonials, student counts, press mentions. The species enforces: render only what is declared, never invent.",
+  "type": "object",
+  "properties": {
+    "testimonials": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "Maximum 8 testimonials displayed. More is overkill and triggers skepticism.",
+      "items": {
+        "type": "object",
+        "required": ["quote", "author"],
+        "properties": {
+          "quote": { "$ref": "#/$defs/i18nString" },
+          "author": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "context": {
+                "$ref": "#/$defs/i18nString",
+                "description": "Role, company, OR cohort/edition reference. e.g. 'Senior engineer, Acme Corp', 'Cohort 3 student'."
+              },
+              "photo": { "type": "string" },
+              "verify_url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Optional link to verify (LinkedIn, X, personal website)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "student_counts": {
+      "type": "object",
+      "description": "Optional aggregate student/reader/subscriber count.",
+      "properties": {
+        "value": { "type": "integer", "minimum": 1 },
+        "label": { "$ref": "#/$defs/i18nString" },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "description": "Required if value is declared — proves the count is real."
+        }
+      }
+    },
+    "press_mentions": {
+      "type": "array",
+      "description": "Press mentions with article URL. No 'as seen on' badges without source.",
+      "items": {
+        "type": "object",
+        "required": ["outlet", "url"],
+        "properties": {
+          "outlet": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "logo": { "type": "string" },
+          "quote": { "$ref": "#/$defs/i18nString" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "i18nString": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

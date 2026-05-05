@@ -1,0 +1,73 @@
+# Pricing for Writing for Engineers
+# Validated against species/contracts/pricing.schema.json
+
+currency: USD
+
+tiers:
+
+  - id: self-paced
+    name:
+      en: "Self-paced"
+    tagline:
+      en: "Lifetime access to all video lessons, exercises, and templates."
+    price:
+      one_time: 199
+      regular: 249
+      payment_plan:
+        installments: 3
+        per_installment: 70
+    cta:
+      label:
+        en: "Enroll for $199"
+      destination: "https://buy.stripe.com/example_self_paced"
+    features:
+      - text:
+          en: "All 7 modules (~6 hours of video)"
+      - text:
+          en: "Workbook with 25 pages of exercises"
+      - text:
+          en: "8 downloadable templates"
+      - text:
+          en: "Lifetime access + future updates"
+      - text:
+          en: "14-day money-back guarantee"
+      - text:
+          en: "Peer review and instructor feedback"
+        included: false
+
+  - id: cohort
+    name:
+      en: "Cohort"
+    tagline:
+      en: "Self-paced + 4 weeks of peer review and direct feedback from Lin."
+    price:
+      one_time: 549
+      regular: 649
+      payment_plan:
+        installments: 3
+        per_installment: 190
+    recommended: true
+    cta:
+      label:
+        en: "Join the next cohort"
+      destination: "https://buy.stripe.com/example_cohort"
+    features:
+      - text:
+          en: "Everything in Self-paced"
+      - text:
+          en: "4 weekly cohort sessions on Zoom (recorded)"
+      - text:
+          en: "Instructor review on 3 submitted drafts"
+      - text:
+          en: "Peer review group of 8-12 students"
+      - text:
+          en: "Private cohort Slack channel for the duration"
+      - text:
+          en: "Cap of 24 students per cohort"
+
+early_bird:
+  active: true
+  deadline: "2027-09-30T23:59:00-05:00"
+  applies_to: [self-paced, cohort]
+  discount_label:
+    en: "Early-bird pricing — ends Sept 30"

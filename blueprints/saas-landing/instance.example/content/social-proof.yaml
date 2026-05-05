@@ -1,0 +1,26 @@
+# Social proof data for Loomspark
+# Validated against species/contracts/social-proof.schema.json
+#
+# This file is deliberately MOSTLY EMPTY to demonstrate species C6:
+# Loomspark is a fictional early-stage product. It does not yet have
+# real customer logos, testimonials, or press coverage. The agent
+# should:
+#
+#   - NOT render a "trusted by" section with placeholder logos.
+#   - NOT generate fake testimonials.
+#   - NOT invent numerical claims like "10,000+ users".
+#   - Render only what is below.
+#
+# A single metric is included to show the metric format without faking.
+
+customer_logos: []
+
+testimonials: []
+
+metrics:
+  - value: "38%"
+    label:
+      en: "Median ack-to-resolve time reduction observed in early-access teams (n=12)"
+    as_of: "2026-04-15"
+
+press_mentions: []

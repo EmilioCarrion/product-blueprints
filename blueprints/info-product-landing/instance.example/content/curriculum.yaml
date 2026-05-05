@@ -1,0 +1,101 @@
+# Curriculum for Writing for Engineers
+# Validated against species/contracts/curriculum.schema.json
+
+modules:
+
+  - id: foundations
+    title:
+      en: "Module 1 — Foundations: why technical writing fails"
+    summary:
+      en: "Five common failure modes (the wall of text, the buried lead, the disclaimer accumulation, the audience-mismatch, the meeting-by-document). What they look like and where they come from."
+    duration:
+      en: "45 min"
+    lessons:
+      - title:
+          en: "What technical writing is FOR"
+        duration: "8 min"
+        preview: true
+      - title:
+          en: "The five failure modes"
+        duration: "12 min"
+      - title:
+          en: "How to recognize them in your own drafts"
+        duration: "15 min"
+      - title:
+          en: "Exercise: a self-audit on your last design doc"
+        duration: "10 min"
+
+  - id: design-docs
+    title:
+      en: "Module 2 — Design docs that get read"
+    summary:
+      en: "The structure of a design doc that survives the busy reader. Openings, alternatives sections, the explicit-questions discipline."
+    duration:
+      en: "70 min"
+    lessons:
+      - title:
+          en: "The opening 200 words: where most docs are lost"
+        duration: "14 min"
+      - title:
+          en: "Stating alternatives without weakening your proposal"
+        duration: "16 min"
+      - title:
+          en: "The 'explicit questions' technique"
+        duration: "12 min"
+      - title:
+          en: "Two real design docs, annotated"
+        duration: "20 min"
+      - title:
+          en: "Template: a one-page design doc"
+        duration: "8 min"
+
+  - id: rfcs-adrs
+    title:
+      en: "Module 3 — RFCs and ADRs"
+    summary:
+      en: "When to use each, how to title them, what a closed ADR should contain, how to make rejected proposals readable five years later."
+    duration:
+      en: "55 min"
+
+  - id: postmortems
+    title:
+      en: "Module 4 — Post-incident reports"
+    summary:
+      en: "Writing for the reader at 3 a.m. with no context. Structure, tense, voice, the difference between blameless and depersonalized."
+    duration:
+      en: "50 min"
+
+  - id: short-forms
+    title:
+      en: "Module 5 — Short forms: code review, Slack, async updates"
+    summary:
+      en: "Writing that respects the reader's time when the unit is a sentence or a paragraph. Code review tone, the bug-report template, the standup update."
+    duration:
+      en: "60 min"
+
+  - id: revising
+    title:
+      en: "Module 6 — Revising"
+    summary:
+      en: "Cutting drafts by half. Three revision passes (structure, sentence, word). When to stop revising and ship."
+    duration:
+      en: "50 min"
+
+  - id: appendix
+    title:
+      en: "Module 7 — Appendix: tooling, templates, references"
+    summary:
+      en: "The eight templates, a list of further reading, and a short discussion of writing tools (text editors, doc systems, AI assistants)."
+    duration:
+      en: "30 min"
+
+bonus_content:
+  - title:
+      en: "Eight downloadable templates"
+    summary:
+      en: "Markdown templates for design doc, RFC, ADR, post-incident report, on-call runbook, internal proposal, code review checklist, async update."
+
+  - title:
+      en: "A 25-page workbook of exercises"
+    summary:
+      en: "Real anonymized examples to revise. Self-grading rubrics."

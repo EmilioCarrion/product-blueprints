@@ -1,0 +1,12 @@
+# i18n config. NorthLatitude is English-only.
+
+locales:
+  - en
+
+default: en
+
+fallback_strategy: fail
+
+url_strategy: no-prefix
+
+root_strategy: serve_directly

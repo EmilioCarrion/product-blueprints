@@ -1,0 +1,9 @@
+# Site-level configuration.
+# All canonicals, OG tags, JSON-LD, sitemap derive from site_url.
+
+site_url: "https://northlatitude.example"
+
+# OG image generated at build time from event name + date + venue.
+default_og_image: "/og-image.png"
+
+twitter_handle: "@northlatitude_example"

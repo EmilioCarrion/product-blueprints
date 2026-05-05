@@ -1,0 +1,36 @@
+# Lighthouse thresholds for event microsite. Same as SaaS landing.
+
+mobile:
+  performance: 95
+  accessibility: 95
+  best_practices: 95
+  seo: 95
+
+  metrics:
+    largest_contentful_paint_ms: 2000
+    first_contentful_paint_ms: 1500
+    cumulative_layout_shift: 0.05
+    total_blocking_time_ms: 100
+    speed_index_ms: 3000
+
+  resource_budgets:
+    first_party_js_kb_gzipped: 60     # +10 vs SaaS for countdown allowance
+    first_party_css_kb_gzipped: 20
+
+desktop:
+  performance: 98
+  accessibility: 95
+  best_practices: 95
+  seo: 95
+
+pages_to_check:
+  - path: "/"
+    label: "event"
+  - path: "/privacy"
+    label: "privacy"
+
+notes: |
+  - Test against `astro build` output, not dev server.
+  - If event has passed (archive mode), thresholds still apply.
+  - Speaker grid pages may push CLS if photos lack explicit dimensions
+    — verify before reporting.

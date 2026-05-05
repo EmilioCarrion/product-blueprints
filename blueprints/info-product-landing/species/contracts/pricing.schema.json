@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://info-product-landing.blueprints/schemas/pricing.schema.json",
+  "title": "Pricing",
+  "description": "Pricing for the info product. Up to 2 tiers. Optional early-bird with deadline.",
+  "type": "object",
+  "required": ["currency", "tiers"],
+  "properties": {
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code (USD, EUR, GBP)."
+    },
+    "tiers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/tier" }
+    },
+    "early_bird": {
+      "type": "object",
+      "description": "Optional early-bird pricing. If active, the species requires showing both regular and current prices, plus a deadline.",
+      "properties": {
+        "active": { "type": "boolean" },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 with timezone. After this, regular prices apply."
+        },
+        "applies_to": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Tier IDs the early-bird applies to."
+        },
+        "discount_label": {
+          "$ref": "#/$defs/i18nString",
+          "description": "e.g. 'Early-bird (20% off)'."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tier": {
+      "type": "object",
+      "required": ["id", "name", "price", "features", "cta"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "$ref": "#/$defs/i18nString" },
+        "tagline": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Who this tier is for, one line."
+        },
+        "price": {
+          "type": "object",
+          "required": ["one_time"],
+          "properties": {
+            "one_time": { "type": "number", "minimum": 0 },
+            "regular": {
+              "type": "number",
+              "description": "Optional regular price. If present and different from one_time, rendered as crossed-out next to current price."
+            },
+            "payment_plan": {
+              "type": "object",
+              "description": "Optional installment plan.",
+              "properties": {
+                "installments": { "type": "integer", "minimum": 2 },
+                "per_installment": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        },
+        "recommended": { "type": "boolean" },
+        "cta": {
+          "type": "object",
+          "required": ["label", "destination"],
+          "properties": {
+            "label": { "$ref": "#/$defs/i18nString" },
+            "destination": { "type": "string", "format": "uri" }
+          }
+        },
+        "features": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {
+              "text": { "$ref": "#/$defs/i18nString" },
+              "included": {
+                "type": "boolean",
+                "description": "Whether this feature is included. If false, rendered as crossed-out (for compare-tier patterns)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "i18nString": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

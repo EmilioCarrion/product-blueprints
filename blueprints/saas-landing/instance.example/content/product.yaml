@@ -1,0 +1,99 @@
+# Product positioning data for Loomspark
+# Validated against species/contracts/product.schema.json
+
+name: Loomspark
+
+tagline:
+  en: "Incident response that respects your engineers' time."
+
+category: "Incident response and on-call tooling for engineering teams"
+
+audience:
+  primary:
+    en: "Senior engineers and tech leads on call at growth-stage SaaS companies (30-200 engineers)."
+  secondary:
+    en: "Engineering managers responsible for on-call rotations and post-incident reviews."
+
+problem:
+  headline:
+    en: "On-call is broken at most companies, and you know it."
+  body:
+    en: |
+      Your runbooks live in Notion and nobody opens them mid-incident.
+      Your alerts fire from five different tools. Your post-incident
+      reviews die in a Slack thread two days later. The cognitive load
+      of being on call has grown faster than the tools that support it.
+
+value_proposition:
+  headline:
+    en: "One surface. Less noise. Better incidents."
+  body:
+    en: |
+      Loomspark unifies your alerts, runbooks, and incident
+      retrospectives in a single workspace built for the way engineers
+      actually work during an outage. We don't replace Datadog or
+      PagerDuty — we sit on top of them and reduce the friction.
+
+how_it_works:
+  - step: 1
+    title:
+      en: "Connect your sources"
+    body:
+      en: "Slack, PagerDuty, Datadog, Honeycomb, Opsgenie. Five-minute OAuth setup per integration."
+  - step: 2
+    title:
+      en: "Write runbooks where engineers actually look"
+    body:
+      en: "Markdown runbooks linked to alert types. They surface in Slack the moment an alert fires."
+  - step: 3
+    title:
+      en: "Review what happened, not what should have"
+    body:
+      en: "Auto-generated incident timelines from your existing data. Edit, annotate, share."
+
+features:
+  - id: runbooks-in-context
+    title:
+      en: "Runbooks where engineers look"
+    outcome:
+      en: "Surface the right runbook in Slack within 10 seconds of an alert firing."
+
+  - id: alert-deduplication
+    title:
+      en: "Alert deduplication that learns"
+    outcome:
+      en: "Cut median noise per shift by ~40% in the first six weeks."
+
+  - id: timeline-reconstruction
+    title:
+      en: "Auto-generated incident timelines"
+    outcome:
+      en: "Skip the post-incident scramble for screenshots and Slack pastes."
+
+  - id: on-call-handoff
+    title:
+      en: "Handoff briefings that take 60 seconds"
+    outcome:
+      en: "Outgoing on-call writes one paragraph; incoming gets context, not chaos."
+
+  - id: integrations-named
+    title:
+      en: "Plays well with what you already have"
+    outcome:
+      en: "Slack, PagerDuty, Datadog, Honeycomb, Opsgenie, Linear, GitHub. No replacement, no rewrite."
+
+primary_cta:
+  label:
+    en: "Start a 14-day trial"
+  destination: "https://app.loomspark.example/signup"
+
+secondary_cta:
+  label:
+    en: "See how it works"
+  destination: "#how-it-works"
+
+demo:
+  enabled: true
+  destination: "https://cal.com/loomspark/demo-15min"
+  label:
+    en: "Book a 15-min demo"

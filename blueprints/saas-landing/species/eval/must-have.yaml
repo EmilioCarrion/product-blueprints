@@ -1,0 +1,159 @@
+# Must-have checklist for SaaS landing
+#
+# Binary acceptance criteria. Pass/fail per item.
+# Failures don't trigger retries (one-shot mode); they're reported.
+
+version: 1
+
+groups:
+
+  - id: clarity
+    label: "Five-second clarity"
+    capability: C1
+    items:
+      - id: hero-h1-has-product-name
+        check: "Above-the-fold <h1> contains the product name."
+      - id: hero-subhead-names-audience
+        check: "Hero subhead/intro names the audience and outcome (≤ 160 chars)."
+      - id: hero-primary-cta-visible
+        check: "Primary CTA button visible above the fold on desktop AND mobile."
+      - id: cta-label-action-oriented
+        check: "Primary CTA label is verb-led action ('Start free trial', 'Book a demo'). Not 'Get started' or 'Learn more'."
+
+  - id: sections
+    label: "Section sequence"
+    capability: C2
+    items:
+      - id: hero-section
+        check: "Hero section present at top."
+      - id: problem-section
+        check: "Problem section present."
+      - id: solution-section
+        check: "Solution / value proposition section present."
+      - id: how-it-works-section
+        check: "How-it-works section with 2-4 steps."
+      - id: features-section
+        check: "Key features section with 3-6 features."
+      - id: pricing-section
+        check: "Pricing section present (or omitted only if pricing.yaml is empty)."
+      - id: social-proof-section-conditional
+        check: "Social-proof section appears IF social-proof.yaml has data; otherwise omitted."
+      - id: final-cta-section
+        check: "Final CTA section at bottom."
+
+  - id: conversion
+    label: "Conversion path"
+    capability: C3
+    items:
+      - id: cta-appears-3-times
+        check: "Primary CTA appears at minimum 3 times across the page."
+      - id: cta-destinations-consistent
+        check: "All CTA instances point to the same destination from integrations.yaml."
+      - id: sticky-header-cta
+        check: "Header CTA appears on scroll past hero (sticky/reveal), unless overrides.md opts out."
+
+  - id: copy
+    label: "Voice and forbidden phrases"
+    capability: C4
+    items:
+      - id: no-forbidden-saas-phrases
+        check: "Copy avoids forbidden patterns from quality.md (powerful, intuitive, seamless, transform, all-in-one, world-class, AI-powered without justification, etc.)."
+      - id: technical-claims-specific
+        check: "Technical claims include specifics (numbers, named technologies)."
+
+  - id: pricing
+    label: "Pricing"
+    capability: C5
+    items:
+      - id: each-plan-rendered
+        check: "Each plan from pricing.yaml is rendered with name, price, features, CTA."
+      - id: one-recommended-plan
+        check: "At most one plan visually emphasized as recommended."
+      - id: currency-explicit
+        check: "Currency symbol/code is explicit in every price."
+      - id: free-tier-honest
+        check: "Free tiers are labeled 'Free', not disguised as 'Starter'."
+
+  - id: social-proof
+    label: "Honest social proof"
+    capability: C6
+    items:
+      - id: no-fake-logos
+        check: "Customer logos appear ONLY if declared in social-proof.yaml."
+      - id: no-anonymous-testimonials
+        check: "Testimonials have author name, role, ideally company."
+      - id: no-invented-metrics
+        check: "Numerical claims appear only if declared with as_of date."
+
+  - id: a11y
+    label: "Accessibility"
+    capability: C7
+    items:
+      - id: contrast-aa
+        check: "All text meets WCAG AA contrast."
+      - id: cta-keyboard-focus
+        check: "All CTAs keyboard-focusable with visible focus state."
+      - id: heading-hierarchy
+        check: "Heading hierarchy monotonic."
+      - id: skip-link
+        check: "Skip-to-content link first focusable on the page."
+      - id: alt-on-images
+        check: "All images have alt text."
+      - id: sticky-header-contrast
+        check: "Sticky header maintains AA contrast against worst-case backdrop."
+
+  - id: performance
+    label: "Performance"
+    capability: C8
+    items:
+      - id: lighthouse-perf-mobile
+        check: "Lighthouse Performance ≥ 95 mobile."
+      - id: lcp
+        check: "LCP ≤ 2.0s mobile."
+      - id: cls
+        check: "CLS ≤ 0.05."
+      - id: js-budget
+        check: "First-party JS ≤ 50 KB gzipped."
+      - id: no-animation-libraries
+        check: "No Framer Motion, GSAP, or similar animation libraries shipped."
+
+  - id: seo
+    label: "SEO"
+    capability: C9
+    items:
+      - id: unique-titles
+        check: "Each page has unique <title>."
+      - id: meta-descriptions
+        check: "Each page has unique meta description."
+      - id: canonical-from-site-url
+        check: "Canonical URLs derived from site.yaml site_url."
+      - id: og-tags
+        check: "OG title, description, image, url, type, locale present."
+      - id: twitter-card
+        check: "Twitter summary_large_image card meta tags present."
+      - id: jsonld-software-application
+        check: "Landing emits valid SoftwareApplication JSON-LD with offers from pricing."
+      - id: sitemap
+        check: "sitemap.xml present and valid."
+      - id: robots
+        check: "robots.txt present and references sitemap."
+
+  - id: privacy
+    label: "Privacy"
+    capability: C10
+    items:
+      - id: no-non-cookieless-third-party-pre-consent
+        check: "No third-party scripts before consent, except cookieless self-hosted analytics."
+      - id: privacy-page
+        check: "/privacy page exists with controller, contact, basis, rights, processors."
+      - id: terms-page
+        check: "/terms page exists (may be a placeholder)."
+      - id: consent-banner-conditional
+        check: "Consent banner appears ONLY if at least one configured integration requires consent."
+
+  - id: error
+    label: "Error states"
+    capability: C12
+    items:
+      - id: 404-page
+        check: "Branded /404 page links back to landing and primary CTA."

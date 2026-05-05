@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saas-landing.blueprints/schemas/product.schema.json",
+  "title": "Product",
+  "description": "Identity and positioning data of the SaaS product. Translatable strings carry per-locale entries; v0.1 typically uses a single locale (en).",
+  "type": "object",
+  "required": ["name", "tagline", "category", "audience", "value_proposition", "primary_cta"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Product name. Not translated."
+    },
+    "tagline": {
+      "$ref": "#/$defs/i18nString",
+      "description": "One-sentence positioning. Used in hero subhead and meta description."
+    },
+    "category": {
+      "type": "string",
+      "description": "Product category as someone would search for it: 'observability platform', 'invoicing tool', 'CRM for agencies'. Used in JSON-LD applicationCategory and SEO."
+    },
+    "audience": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Who the product is FOR. Concrete: 'on-call engineers at growth-stage SaaS companies', not 'modern teams'."
+        },
+        "secondary": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Optional secondary audience."
+        }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "required": ["headline", "body"],
+      "properties": {
+        "headline": { "$ref": "#/$defs/i18nString" },
+        "body": {
+          "$ref": "#/$defs/i18nString",
+          "description": "2-3 sentences in the voice of the user, naming the specific pain."
+        }
+      }
+    },
+    "value_proposition": {
+      "type": "object",
+      "required": ["headline", "body"],
+      "properties": {
+        "headline": { "$ref": "#/$defs/i18nString" },
+        "body": {
+          "$ref": "#/$defs/i18nString",
+          "description": "How the product addresses the problem in 2-3 sentences."
+        }
+      }
+    },
+    "how_it_works": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["step", "title", "body"],
+        "properties": {
+          "step": { "type": "integer", "minimum": 1 },
+          "title": { "$ref": "#/$defs/i18nString" },
+          "body": { "$ref": "#/$defs/i18nString" }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "outcome"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "$ref": "#/$defs/i18nString" },
+          "outcome": {
+            "$ref": "#/$defs/i18nString",
+            "description": "One sentence describing the OUTCOME for the user, not the feature mechanics. 'Catch outages before customers notice', not 'Real-time monitoring'."
+          },
+          "icon": {
+            "type": "string",
+            "description": "Optional Lucide icon name. The agent uses these only when they carry semantic load — never as decoration."
+          }
+        }
+      }
+    },
+    "primary_cta": {
+      "type": "object",
+      "required": ["label", "destination"],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Verb-led action label: 'Start free trial', 'Book a 15-min demo'. Not 'Get started'."
+        },
+        "destination": {
+          "type": "string",
+          "format": "uri",
+          "description": "External URL the CTA leads to (signup page, Stripe, Cal.com, etc.)."
+        }
+      }
+    },
+    "secondary_cta": {
+      "type": "object",
+      "properties": {
+        "label": { "$ref": "#/$defs/i18nString" },
+        "destination": {
+          "oneOf": [
+            { "type": "string", "format": "uri" },
+            { "type": "string", "pattern": "^#[a-z0-9-]+$", "description": "Anchor link to a section." }
+          ]
+        }
+      }
+    },
+    "demo": {
+      "type": "object",
+      "description": "Optional demo booking integration",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "destination": { "type": "string", "format": "uri" },
+        "label": { "$ref": "#/$defs/i18nString" }
+      }
+    }
+  },
+  "$defs": {
+    "i18nString": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+# Speakers for NorthLatitude 2027
+# Validated against species/contracts/speakers.schema.json
+#
+# All speakers fictional. Photos NOT provided in instance.example;
+# the agent generates placeholder portraits OR omits the photo and
+# uses a typographic card per stack/components.md.
+
+speakers:
+
+  - id: hjordis-aradottir
+    name: "Hjördís Aradóttir"
+    role:
+      en: "Conference host"
+    company: "NorthLatitude Collective"
+    bio:
+      en: "Hjördís hosts NorthLatitude. She is an engineering manager based in Reykjavík and has been organizing single-track conferences since 2018."
+    social:
+      linkedin: "https://www.linkedin.com/in/hjordis-aradottir-example"
+
+  - id: siobhan-doyle
+    name: "Siobhán Doyle"
+    role:
+      en: "Principal Engineer"
+    company: "Aerlinn"
+    bio:
+      en: "Siobhán has built and led distributed engineering teams across Dublin, Berlin, and Vancouver. She writes about asynchronous engineering culture and has spent the last decade trying to define what 'presence' means without a shared office."
+    social:
+      website: "https://siobhandoyle.example"
+
+  - id: matias-perez
+    name: "Matías Pérez"
+    role:
+      en: "Director of Engineering"
+    company: "Cumulorum"
+    bio:
+      en: "Matías leads engineering at a 600-person product company headquartered in Madrid. He has been writing about software since 2014 and previously served as VP Engineering at two scale-stage startups."
+
+  - id: aoife-greene
+    name: "Aoife Greene"
+    role:
+      en: "Staff Site Reliability Engineer"
+    company: "Veridian Health"
+    bio:
+      en: "Aoife works on on-call practices in regulated environments. She started programming on a borrowed laptop in 2009 and has been on call, in some form, since 2014."
+    social:
+      github: "https://github.com/aoifegreene-example"
+
+  - id: tomas-jonsson
+    name: "Tómas Jónsson"
+    role:
+      en: "Engineering Manager"
+    company: "Skuggi"
+    bio:
+      en: "Tómas manages two teams in Reykjavík and one in Riga. Before that, he was a hiring manager at three different companies and ran more than 400 technical interviews."
+
+  - id: emma-lindqvist
+    name: "Emma Lindqvist"
+    role:
+      en: "Staff Engineer"
+    company: "Norrhem"
+    bio:
+      en: "Emma has led architectural transitions at three companies in Stockholm. She is sceptical of architectural transitions but does them anyway. She writes a quiet newsletter about why."
+    social:
+      website: "https://emmalindqvist.example"
+
+  - id: karim-said
+    name: "Karim Saïd"
+    role:
+      en: "Independent Engineer"
+    company: "Self-employed (formerly Drabant Labs)"
+    bio:
+      en: "Karim worked as a senior engineer at three companies before going independent in 2024. He consults on platform engineering for mid-stage product companies and writes occasionally on what he changes his mind about."
+    social:
+      twitter: "https://twitter.com/karimsaid_example"

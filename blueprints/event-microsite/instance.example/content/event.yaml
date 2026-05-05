@@ -1,0 +1,56 @@
+# Event data for NorthLatitude 2027
+# Validated against species/contracts/event.schema.json
+
+name: "NorthLatitude"
+edition: "2027"
+
+tagline:
+  en: "A one-day, one-track conference about engineering culture in distributed teams."
+
+format: conference
+attendance_mode: in-person
+expected_attendees: 150
+
+dates:
+  start_at: "2027-09-12T09:00:00+00:00"
+  end_at: "2027-09-12T18:00:00+00:00"
+  timezone: "Atlantic/Reykjavik"
+  show_countdown: false
+
+location:
+  venue_name: "Harpa Concert Hall — Norðurljós Hall"
+  address:
+    street: "Austurbakki 2"
+    postal_code: "101"
+    city: "Reykjavík"
+    country: "IS"
+    geo:
+      lat: 64.1500
+      lon: -21.9326
+  getting_there:
+    en: |
+      Harpa is a 15-minute walk from downtown Reykjavík (Laugavegur).
+      The closest bus stop is Lækjartorg, served by routes 1, 3, 6, 11,
+      12, 13, and 14. From Keflavík airport, the FlyBus takes about 50
+      minutes; ask the driver to drop you at the BSÍ terminal, then a
+      short taxi to Harpa. Parking under Harpa is paid and limited;
+      we recommend not driving.
+
+organizer:
+  name: "NorthLatitude Collective"
+  url: "https://northlatitude.example"
+
+registration:
+  status: open
+  url: "https://ti.to/northlatitude/2027"
+  label:
+    en: "Get a ticket"
+  price_range:
+    free: false
+    low: 280
+    high: 280
+    currency: EUR
+
+# archive section is empty pre-event. After the event, the operator
+# fills in recordings_url, photos_url, and thank_you_message before
+# regenerating.

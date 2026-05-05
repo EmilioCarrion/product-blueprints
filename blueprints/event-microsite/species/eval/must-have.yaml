@@ -1,0 +1,146 @@
+version: 1
+
+groups:
+
+  - id: clarity
+    label: "Five-second comprehension"
+    capability: C1
+    items:
+      - id: hero-event-name
+        check: "Hero <h1> contains event name."
+      - id: hero-date-visible
+        check: "Date visible above the fold (full date, not just day)."
+      - id: hero-location-visible
+        check: "Location (city or venue) visible above the fold."
+      - id: hero-cta-visible
+        check: "Primary CTA visible above the fold."
+
+  - id: time
+    label: "Date and timezone"
+    capability: C2
+    items:
+      - id: timezone-shown
+        check: "Every time-of-day reference shows timezone."
+      - id: time-element
+        check: "Every date renders inside <time datetime='...'>."
+      - id: ics-correct-tz
+        check: "Generated event.ics has correct timezone."
+
+  - id: registration
+    label: "Registration path"
+    capability: C3
+    items:
+      - id: cta-multiple
+        check: "Registration CTA appears at minimum 3 times."
+      - id: cta-status-aware
+        check: "CTA reflects registration.status (open/waitlist/closed/sold_out/invite_only)."
+      - id: cta-destination
+        check: "All CTAs link to integrations.yaml registration.url (or waitlist_url for status=waitlist)."
+
+  - id: agenda
+    label: "Agenda"
+    capability: C4
+    items:
+      - id: sessions-rendered
+        check: "All sessions from agenda.yaml rendered with start/end time."
+      - id: sessions-grouped-by-day
+        check: "Multi-day events group sessions by day."
+      - id: speakers-linked
+        check: "Sessions reference speakers (linked to speakers section)."
+
+  - id: speakers
+    label: "Speakers"
+    capability: C5
+    items:
+      - id: speakers-rendered-when-present
+        check: "Speakers rendered IF speakers.yaml has data."
+      - id: speakers-section-omitted-when-empty
+        check: "Section omitted IF speakers.yaml is empty (no placeholders)."
+      - id: speaker-photo-alt-text
+        check: "Speaker photos have meaningful alt text (name + role)."
+
+  - id: venue
+    label: "Venue"
+    capability: C6
+    items:
+      - id: in-person-venue-section
+        check: "In-person events render venue section with address + map + getting-there."
+      - id: online-event-joining-section
+        check: "Online events render 'how to join' section instead of physical venue."
+
+  - id: a11y
+    label: "Accessibility"
+    capability: C7
+    items:
+      - id: contrast-aa
+        check: "All text meets WCAG AA contrast."
+      - id: keyboard-nav
+        check: "All interactive elements keyboard-focusable with visible focus."
+      - id: heading-hierarchy
+        check: "Heading order monotonic."
+      - id: skip-link
+        check: "Skip link first focusable."
+      - id: alt-on-images
+        check: "All images have alt text."
+
+  - id: performance
+    label: "Performance"
+    capability: C8
+    items:
+      - id: lighthouse-perf
+        check: "Lighthouse Performance ≥ 95 mobile."
+      - id: lcp
+        check: "LCP ≤ 2.0s."
+      - id: cls
+        check: "CLS ≤ 0.05."
+      - id: js-budget
+        check: "First-party JS ≤ 50 KB gzipped (60 KB if countdown enabled)."
+
+  - id: seo
+    label: "SEO and Event schema"
+    capability: C9
+    items:
+      - id: event-jsonld
+        check: "Valid Event JSON-LD with name, dates, location, organizer, offers, eventStatus, eventAttendanceMode."
+      - id: og-tags
+        check: "OG tags present: title, description, image, url, type, locale."
+      - id: twitter-card
+        check: "Twitter card meta tags present."
+      - id: canonical-from-site-url
+        check: "Canonical URLs derived from site_url."
+      - id: sitemap-robots
+        check: "sitemap.xml and robots.txt present."
+
+  - id: privacy
+    label: "Privacy"
+    capability: C10
+    items:
+      - id: no-third-party-pre-consent
+        check: "No third-party scripts before consent (except cookieless analytics)."
+      - id: privacy-page
+        check: "/privacy page exists."
+
+  - id: calendar
+    label: "Calendar download"
+    capability: C11
+    items:
+      - id: ics-generated
+        check: ".ics file generated at build time and linked from page."
+      - id: ics-size
+        check: ".ics file ≤ 5 KB."
+
+  - id: archive
+    label: "Post-event archive"
+    capability: C13
+    items:
+      - id: archive-mode-when-past
+        check: "If current build time > end_at, archive view renders (no registration CTA, recordings/photos linked, thank-you message)."
+      - id: pre-event-mode-when-future
+        check: "If current build time < start_at, normal pre-event view renders."
+
+  - id: error
+    label: "404"
+    capability: C14
+    items:
+      - id: 404-exists
+        check: "Branded /404 page exists."

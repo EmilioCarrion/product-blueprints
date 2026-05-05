@@ -1,0 +1,206 @@
+version: 1
+
+groups:
+
+  - id: clarity
+    label: "Five-second clarity"
+    capability: C1
+    items:
+      - id: hero-h1-product-name
+        check: "Hero <h1> contains product name."
+      - id: hero-format-clear
+        check: "Format is clear above the fold (course, cohort, book, etc.)."
+      - id: hero-audience-named
+        check: "Hero subhead names the audience and outcome."
+      - id: hero-cta-visible
+        check: "Primary CTA visible above the fold."
+      - id: pricing-or-anchor
+        check: "Pricing visible above the fold OR primary CTA anchors to pricing section."
+
+  - id: sections
+    label: "Section sequence"
+    capability: C2
+    items:
+      - id: hero-section
+        check: "Hero present at top."
+      - id: audience-section
+        check: "Who-it's-for section present."
+      - id: curriculum-section
+        check: "Curriculum section present."
+      - id: outcomes-section
+        check: "Outcomes section present (3-7 outcomes)."
+      - id: instructor-section
+        check: "Instructor/author section present."
+      - id: testimonials-conditional
+        check: "Testimonials section appears IF declared; omitted if empty."
+      - id: pricing-section
+        check: "Pricing section present."
+      - id: faq-section
+        check: "FAQ section present (if declared)."
+      - id: final-cta-section
+        check: "Final CTA at bottom."
+
+  - id: conversion
+    label: "Conversion path"
+    capability: C3
+    items:
+      - id: cta-appears-4-times
+        check: "Primary CTA appears at minimum 4 times."
+      - id: cta-destinations-consistent
+        check: "All CTAs lead to checkout URL or pricing anchor."
+      - id: sticky-header-cta
+        check: "Header CTA appears on scroll past hero."
+
+  - id: curriculum
+    label: "Curriculum specificity"
+    capability: C4
+    items:
+      - id: modules-rendered
+        check: "All modules from curriculum.yaml rendered with title and summary."
+      - id: titles-concrete
+        check: "Module titles describe what's covered, not generic ('Going Deeper' is bad)."
+      - id: collapse-if-many
+        check: "If > 6 modules, modules render collapsible (expand for details)."
+
+  - id: outcomes
+    label: "Outcomes are verbs"
+    capability: C5
+    items:
+      - id: outcomes-verb-led
+        check: "Each outcome starts with an action verb."
+      - id: outcomes-count
+        check: "3-7 outcomes total."
+      - id: outcomes-specific
+        check: "Outcomes are specific enough for self-assessment."
+
+  - id: social-proof
+    label: "Honest social proof"
+    capability: C6
+    items:
+      - id: no-anonymous-testimonials
+        check: "Testimonials have at minimum author name and context (role/cohort)."
+      - id: no-fake-counts
+        check: "Student count claims appear only if declared with as_of date."
+      - id: no-fake-press
+        check: "Press mentions appear only with article URL."
+      - id: no-star-rating-widgets
+        check: "No fake aggregate star-rating widgets."
+      - id: no-live-enrollment-widget
+        check: "No fake 'live enrollment' notification widgets."
+
+  - id: instructor
+    label: "Instructor credibility"
+    capability: C7
+    items:
+      - id: instructor-section-present
+        check: "Instructor section present with name, photo, bio."
+      - id: instructor-photo-alt
+        check: "Instructor photo has meaningful alt text."
+      - id: instructor-bio-specific
+        check: "Bio includes specific markers (companies, publications, years)."
+
+  - id: pricing
+    label: "Pricing transparency"
+    capability: C8
+    items:
+      - id: pricing-visible
+        check: "Pricing visible on the page (no 'contact for pricing')."
+      - id: tier-count
+        check: "1-2 tiers (more requires override)."
+      - id: currency-explicit
+        check: "Currency explicit in every price."
+      - id: early-bird-honest
+        check: "If early-bird active: regular price, current price, and deadline all visible."
+      - id: money-back-stated
+        check: "Money-back guarantee, if declared, includes terms."
+
+  - id: faq
+    label: "FAQ"
+    capability: C9
+    items:
+      - id: faq-rendered-if-declared
+        check: "FAQ section renders if faq.yaml has entries."
+      - id: faq-keyboard-accessible
+        check: "Expand/collapse keyboard-accessible (aria-expanded, focus visible)."
+      - id: faq-count
+        check: "5-12 questions ideal."
+
+  - id: a11y
+    label: "Accessibility"
+    capability: C10
+    items:
+      - id: contrast-aa
+        check: "All text meets WCAG AA contrast."
+      - id: keyboard-nav
+        check: "All interactive elements keyboard-focusable with visible focus."
+      - id: heading-hierarchy
+        check: "Heading order monotonic."
+      - id: skip-link
+        check: "Skip-to-content link first focusable."
+      - id: alt-on-images
+        check: "All images have alt text."
+
+  - id: performance
+    label: "Performance"
+    capability: C11
+    items:
+      - id: lighthouse-perf
+        check: "Lighthouse Performance ≥ 95 mobile."
+      - id: lcp
+        check: "LCP ≤ 2.0s mobile."
+      - id: cls
+        check: "CLS ≤ 0.05."
+      - id: js-budget
+        check: "First-party JS ≤ 50 KB gzipped."
+      - id: no-autoplay-video
+        check: "Promo video, if any, requires user click to play."
+
+  - id: seo
+    label: "SEO"
+    capability: C12
+    items:
+      - id: unique-titles
+        check: "Each page has unique <title>."
+      - id: meta-descriptions
+        check: "Each page has unique meta description."
+      - id: canonical-from-site-url
+        check: "Canonical URLs derived from site_url."
+      - id: og-tags
+        check: "OG tags present."
+      - id: twitter-card
+        check: "Twitter summary_large_image card present."
+      - id: jsonld-schema
+        check: "Valid JSON-LD: Course (for courses), Book (for books), or Product (for newsletter/workshop). Choice based on product.format."
+      - id: sitemap-robots
+        check: "sitemap.xml and robots.txt present."
+
+  - id: privacy
+    label: "Privacy"
+    capability: C13
+    items:
+      - id: no-third-party-pre-consent
+        check: "No third-party scripts before consent (except cookieless analytics)."
+      - id: privacy-page
+        check: "/privacy exists."
+      - id: terms-page
+        check: "/terms exists."
+      - id: refund-page-conditional
+        check: "/refund-policy exists IF money_back is offered."
+
+  - id: error
+    label: "Error states"
+    capability: C14
+    items:
+      - id: 404-page
+        check: "Branded /404 page links back to landing and primary CTA."
+
+  - id: anti-manipulation
+    label: "No manipulative urgency"
+    capability: C6
+    items:
+      - id: no-fake-countdown
+        check: "Countdowns reflect real deadlines (early-bird, cohort start). Reset-on-reload countdowns are forbidden."
+      - id: no-exit-intent-popup
+        check: "No exit-intent popup offering a discount."
+      - id: no-spots-left-fabrication
+        check: "'X spots left' messaging requires a real cap declared in pricing."

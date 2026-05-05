@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mos.local/schemas/restaurant.schema.json",
+  "title": "Restaurant",
+  "description": "Practical and identity data of the restaurant. Strings marked translatable:true must be provided as i18n objects with one entry per active locale.",
+  "type": "object",
+  "required": ["name", "tagline", "cuisine", "address", "contact", "hours", "price_range"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Brand name. Not translated.",
+      "x-translatable": false
+    },
+    "tagline": {
+      "$ref": "#/$defs/i18nString",
+      "description": "One-line positioning statement. Translatable.",
+      "x-translatable": true
+    },
+    "cuisine": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "schema.org cuisine values, e.g. 'Mediterranean', 'Spanish'"
+      },
+      "minItems": 1,
+      "x-translatable": false
+    },
+    "format": {
+      "type": "string",
+      "enum": ["bistro", "fine-dining", "casual", "fast-casual", "tavern", "cafe", "bar"],
+      "x-translatable": false
+    },
+    "price_range": {
+      "type": "string",
+      "enum": ["€", "€€", "€€€", "€€€€"],
+      "x-translatable": false
+    },
+    "address": {
+      "type": "object",
+      "required": ["street", "postal_code", "city", "country", "geo"],
+      "properties": {
+        "street": { "type": "string", "x-translatable": false },
+        "postal_code": { "type": "string", "x-translatable": false },
+        "city": { "type": "string", "x-translatable": false },
+        "region": { "type": "string", "x-translatable": false },
+        "country": { "type": "string", "description": "ISO 3166-1 alpha-2", "x-translatable": false },
+        "neighborhood": { "$ref": "#/$defs/i18nString", "x-translatable": true },
+        "geo": {
+          "type": "object",
+          "required": ["lat", "lon"],
+          "properties": {
+            "lat": { "type": "number" },
+            "lon": { "type": "number" }
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "required": ["phone", "email"],
+      "properties": {
+        "phone": {
+          "type": "string",
+          "description": "E.164 format, e.g. +34961234567",
+          "x-translatable": false
+        },
+        "email": { "type": "string", "format": "email", "x-translatable": false },
+        "social": {
+          "type": "object",
+          "properties": {
+            "instagram": { "type": "string", "format": "uri" },
+            "facebook": { "type": "string", "format": "uri" },
+            "twitter": { "type": "string", "format": "uri" }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "hours": {
+      "type": "array",
+      "description": "List of service shifts. Days use ISO weekday names lowercased.",
+      "items": {
+        "type": "object",
+        "required": ["days", "shifts"],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+            },
+            "minItems": 1
+          },
+          "shifts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "open", "close"],
+              "properties": {
+                "label": {
+                  "$ref": "#/$defs/i18nString",
+                  "description": "e.g. 'Almuerzo' / 'Lunch'",
+                  "x-translatable": true
+                },
+                "open": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+                "close": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "closed_dates": {
+      "type": "array",
+      "description": "Specific calendar dates when the restaurant is closed (vacations, etc.).",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "type": "string", "format": "date" },
+          "to": { "type": "string", "format": "date" },
+          "reason": { "$ref": "#/$defs/i18nString", "x-translatable": true }
+        }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "properties": {
+        "seats_total": { "type": "integer", "minimum": 1 },
+        "seats_terrace": { "type": "integer", "minimum": 0 },
+        "private_room": { "type": "boolean" },
+        "private_room_capacity": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "amenities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "wheelchair-accessible",
+          "high-chairs",
+          "outdoor-seating",
+          "wine-pairing",
+          "vegetarian-friendly",
+          "vegan-options",
+          "gluten-free-options",
+          "private-events",
+          "takeaway",
+          "wifi",
+          "pet-friendly"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "i18nString": {
+      "type": "object",
+      "description": "An object with one string per active locale. Active locales declared in instance/config/i18n.yaml.",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

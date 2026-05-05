@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mos.local/schemas/menu.schema.json",
+  "title": "Menu",
+  "description": "Menu structure. Categories contain dishes. Strings carry translatability metadata via the i18n object pattern.",
+  "type": "object",
+  "required": ["categories"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Optional menu version label, e.g. 'spring-2026'. Useful when the menu rotates."
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code. Default EUR if absent.",
+      "default": "EUR"
+    },
+    "tax_included": {
+      "type": "boolean",
+      "description": "Whether listed prices include VAT/IVA. Display this fact to users.",
+      "default": true
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/category" }
+    },
+    "menus": {
+      "type": "array",
+      "description": "Optional fixed menus (degustacion, ejecutivo, grupo, etc.).",
+      "items": { "$ref": "#/$defs/fixedMenu" }
+    },
+    "notes": {
+      "$ref": "#/$defs/i18nString",
+      "description": "Footer notes shown at the bottom of the menu. Translatable."
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "object",
+      "required": ["id", "name", "dishes"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "$ref": "#/$defs/i18nString" },
+        "description": { "$ref": "#/$defs/i18nStringOptional" },
+        "dishes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/dish" }
+        }
+      }
+    },
+    "dish": {
+      "type": "object",
+      "required": ["id", "name", "price"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": {
+          "$ref": "#/$defs/i18nStringFlexible",
+          "description": "Some dish names are language-bound (e.g. 'Patatas bravas', 'Steak tartare') and should not be translated. Provide a single-locale entry in those cases; the UI must render the original."
+        },
+        "description": {
+          "$ref": "#/$defs/i18nStringOptional",
+          "description": "Translatable. For language-bound names, the description is where translation happens."
+        },
+        "price": {
+          "oneOf": [
+            { "type": "number", "minimum": 0 },
+            {
+              "type": "object",
+              "required": ["amount"],
+              "properties": {
+                "amount": { "type": "number", "minimum": 0 },
+                "unit": { "$ref": "#/$defs/i18nString", "description": "e.g. 'media ración' / 'half portion'" }
+              }
+            }
+          ]
+        },
+        "allergens": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "gluten", "crustaceans", "eggs", "fish", "peanuts",
+              "soy", "milk", "nuts", "celery", "mustard", "sesame",
+              "sulfites", "lupin", "molluscs"
+            ]
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["vegetarian", "vegan", "gluten-free", "spicy", "raw", "signature"]
+          }
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["always", "seasonal", "rotating", "weekend-only", "limited"],
+          "default": "always"
+        },
+        "pairing": {
+          "$ref": "#/$defs/i18nStringOptional",
+          "description": "Optional wine pairing suggestion."
+        }
+      }
+    },
+    "fixedMenu": {
+      "type": "object",
+      "required": ["id", "name", "price", "courses"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "$ref": "#/$defs/i18nString" },
+        "description": { "$ref": "#/$defs/i18nStringOptional" },
+        "price": { "type": "number", "minimum": 0 },
+        "min_diners": { "type": "integer", "minimum": 1 },
+        "courses": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/i18nString" }
+        }
+      }
+    },
+    "i18nString": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" },
+      "description": "Required translation. Every active locale must have an entry."
+    },
+    "i18nStringOptional": {
+      "type": "object",
+      "minProperties": 0,
+      "additionalProperties": { "type": "string" },
+      "description": "Optional translation. May be absent entirely. If present in default locale but not others, the UI falls back to default."
+    },
+    "i18nStringFlexible": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" },
+      "description": "Translation is optional per locale; missing locales fall back to the first present locale. Used for proper-noun-like names."
+    }
+  }
+}

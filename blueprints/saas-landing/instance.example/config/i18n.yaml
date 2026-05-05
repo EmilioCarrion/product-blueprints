@@ -1,0 +1,16 @@
+# i18n config for Loomspark.
+# Most early-stage SaaS landings ship in English only.
+# To activate multi-locale: add locales and re-run the agent.
+
+locales:
+  - en
+
+default: en
+
+fallback_strategy: fail
+
+# Single-locale instances use no-prefix routing.
+url_strategy: no-prefix
+
+# Not relevant when single locale.
+root_strategy: serve_directly

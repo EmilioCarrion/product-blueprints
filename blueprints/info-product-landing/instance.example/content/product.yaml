@@ -1,0 +1,84 @@
+# Product data for Writing for Engineers
+# Validated against species/contracts/product.schema.json
+
+name: "Writing for Engineers"
+
+tagline:
+  en: "A self-paced course on technical writing for software engineers who already write a lot, and want to write better."
+
+format: self-paced-course
+
+format_details:
+  duration:
+    en: "About 6 hours of recorded video, plus exercises and templates."
+  delivery:
+    en: "Self-paced video lessons, downloadable templates, and a workbook of exercises."
+  access:
+    en: "Lifetime access. New material added once or twice a year at no extra cost."
+
+audience:
+  fit:
+    en: |
+      Practicing software engineers (typically 4+ years experience) who
+      write design docs, RFCs, post-incident reports, or proposals on a
+      regular basis — and who have noticed that what they write doesn't
+      land the way they want it to.
+  not_fit:
+    en: |
+      This isn't a good fit if you write less than two design docs per
+      quarter, if you're looking for a creative-writing or blogging
+      course, or if you're hoping to be assigned this by your manager
+      (the course works on individual motivation).
+  prerequisites:
+    en: "None. Familiarity with one technical writing format (design doc, RFC, ADR, postmortem) helps the examples land faster."
+
+outcomes:
+  - text:
+      en: "Write a design doc that gets read end-to-end by the people who need to read it."
+  - text:
+      en: "Open and close an RFC with framings that move readers from confusion to engagement."
+  - text:
+      en: "Cut your draft length by 30-50% without losing substance."
+  - text:
+      en: "Choose between a doc, a thread, and a meeting — and defend that choice when asked."
+  - text:
+      en: "Give code review feedback that the author actually integrates instead of arguing with."
+  - text:
+      en: "Write a post-incident report your future self will be glad to find at 3 a.m."
+
+instructor:
+  name: "Lin Park"
+  role:
+    en: "Independent technical writer, former Staff Engineer"
+  company: "Self-employed (formerly Stripe, GitLab, and Heroku)"
+  photo: "photos/lin-park.webp"
+  bio:
+    en: |
+      Lin spent twelve years as a software engineer, ending as a Staff
+      Engineer at a public company. Since 2024 she works independently,
+      teaching technical writing and consulting on documentation
+      systems for engineering organizations. She has written internal
+      writing guides at three different companies and has now read
+      enough design docs to recognize the same five mistakes everywhere.
+  personal_note:
+    en: |
+      I made this course because I kept finding myself in the same
+      conversations: "I wrote a great doc and nobody read it" — and
+      every time, the doc wasn't great, it was just thorough. There's a
+      gap between thorough and clear. This course is about closing it.
+  social:
+    twitter: "https://twitter.com/linpark_example"
+    website: "https://linpark.example"
+
+primary_cta:
+  label:
+    en: "See pricing"
+  destination: "#pricing"
+
+money_back:
+  offered: true
+  days: 14
+  terms:
+    en: |
+      14-day, no-questions-asked refund. Email Lin from the address you
+      enrolled with. Refunds are processed within 5 business days.

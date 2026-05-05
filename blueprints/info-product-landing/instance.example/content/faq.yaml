@@ -1,0 +1,102 @@
+# FAQ for Writing for Engineers
+# Validated against species/contracts/faq.schema.json
+
+questions:
+
+  - id: who-its-for
+    question:
+      en: "Is this course for me?"
+    answer:
+      en: |
+        Probably yes if you're a software engineer with a few years of
+        experience and you write design docs, RFCs, or post-incident
+        reports regularly — and you've noticed they don't land the way
+        you'd want. Probably not if you're a junior engineer who's
+        written maybe one design doc, or if you're looking for a course
+        on writing for non-engineering audiences.
+
+  - id: time-commitment
+    question:
+      en: "How much time do I need?"
+    answer:
+      en: |
+        About 6 hours of video, plus exercises if you do them.
+        Realistically, students take 3-5 weeks to finish at a
+        comfortable pace. The cohort version adds 4 weekly sessions
+        of about 60 minutes each.
+
+  - id: cohort-vs-self-paced
+    question:
+      en: "Self-paced or cohort — which should I pick?"
+    answer:
+      en: |
+        Pick cohort if you want feedback on your actual writing and
+        you're motivated by deadlines and accountability. Pick
+        self-paced if you'd rather work alone, on your own schedule.
+        About 70% of students choose self-paced; both work.
+
+  - id: cohort-schedule
+    question:
+      en: "When does the next cohort start?"
+    answer:
+      en: |
+        Cohorts run roughly twice a year. The next one is announced at
+        the top of the page when registration opens. If a cohort isn't
+        currently registering, the cohort tier is paused.
+
+  - id: refund
+    question:
+      en: "What if I don't like it?"
+    answer:
+      en: |
+        14-day, no-questions-asked refund. Email Lin from the address
+        you enrolled with. No forms, no exit interview. Refunds get
+        processed within 5 business days.
+
+  - id: expense
+    question:
+      en: "Can I expense this through my company?"
+    answer:
+      en: |
+        Most students do. The receipt is itemized and includes a clear
+        product description for finance teams. If you need an invoice
+        addressed to your company instead of a personal receipt, email
+        and we'll switch it.
+
+  - id: vat
+    question:
+      en: "I'm in the EU. Is VAT included?"
+    answer:
+      en: |
+        Yes. VAT is collected at checkout via Stripe based on your
+        billing country. Prices on this page are the net price; VAT
+        appears at checkout.
+
+  - id: ai
+    question:
+      en: "Will this course teach me to write with AI?"
+    answer:
+      en: |
+        The course assumes AI tools are part of the writing workflow —
+        and discusses them in the appendix module. But the
+        substantive material is about what to write and how to think
+        about audience, not which AI prompt to use.
+
+  - id: certificate
+    question:
+      en: "Do I get a certificate?"
+    answer:
+      en: |
+        No. There's no certificate, badge, or LinkedIn-shareable
+        completion item. The intention is for the work in your design
+        docs to speak for itself.
+
+  - id: not-good-fit
+    question:
+      en: "What if my manager assigned this and I don't want to take it?"
+    answer:
+      en: |
+        Be honest with your manager. The course depends on the
+        student's own motivation; assigned attendance produces poor
+        outcomes. We'll happily refund any seat purchased on someone
+        else's behalf if they decide they don't want it.

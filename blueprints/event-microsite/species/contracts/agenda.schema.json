@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://event-microsite.blueprints/schemas/agenda.schema.json",
+  "title": "Agenda",
+  "description": "Sessions for the event, optionally grouped by day and track.",
+  "type": "object",
+  "required": ["sessions"],
+  "properties": {
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "$ref": "#/$defs/i18nString" },
+          "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" }
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "title", "start_at", "end_at"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "type": {
+            "type": "string",
+            "enum": ["talk", "workshop", "panel", "keynote", "break", "lunch", "networking", "registration", "other"]
+          },
+          "title": { "$ref": "#/$defs/i18nString" },
+          "description": { "$ref": "#/$defs/i18nStringOptional" },
+          "speakers": {
+            "type": "array",
+            "items": { "type": "string", "description": "Speaker id from speakers.yaml." }
+          },
+          "track": { "type": "string", "description": "Track id if multi-track." },
+          "room": { "type": "string" },
+          "start_at": { "type": "string", "format": "date-time" },
+          "end_at": { "type": "string", "format": "date-time" },
+          "recording_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Post-event link to the talk recording."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "i18nString": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    },
+    "i18nStringOptional": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

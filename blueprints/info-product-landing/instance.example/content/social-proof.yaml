@@ -1,0 +1,54 @@
+# Social proof for Writing for Engineers
+# Validated against species/contracts/social-proof.schema.json
+#
+# Testimonios ficticios pero estructuralmente honestos: cada uno con
+# nombre, contexto (rol o cohorte) y una verify_url. Sin star ratings,
+# sin contadores fake.
+
+testimonials:
+
+  - quote:
+      en: |
+        Three years of writing design docs that nobody acted on. I
+        finished module 2 of this and rewrote my last RFC. It got
+        approved in a single review cycle. I am still slightly annoyed
+        that the fix was so cheap.
+    author:
+      name: "Pia Andersen"
+      context:
+        en: "Senior Engineer · Cohort 2"
+      verify_url: "https://www.linkedin.com/in/pia-andersen-example"
+
+  - quote:
+      en: |
+        I bought this expecting to skim it. I watched all 7 modules in
+        a week and then re-watched module 5 because I'd been giving
+        code review feedback wrong for years.
+    author:
+      name: "Daniel Cortés"
+      context:
+        en: "Staff Engineer · Self-paced"
+      verify_url: "https://twitter.com/danielcortes_example"
+
+  - quote:
+      en: |
+        The post-incident reports module alone justified the cost. We
+        rewrote our team's incident template based on the structure
+        Lin teaches.
+    author:
+      name: "Yui Watanabe"
+      context:
+        en: "Engineering Manager · Cohort 1"
+      verify_url: "https://www.linkedin.com/in/yui-watanabe-example"
+
+  - quote:
+      en: |
+        It's not a writing course in the way a writer would teach
+        writing. It's a design course for documents. That distinction
+        is the whole product.
+    author:
+      name: "Marcus Holm"
+      context:
+        en: "Principal Engineer · Self-paced"
+
+press_mentions: []

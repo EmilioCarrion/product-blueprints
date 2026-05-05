@@ -1,0 +1,132 @@
+# Agenda for NorthLatitude 2027
+# Validated against species/contracts/agenda.schema.json
+# Single-track, single-day. No tracks declared.
+
+sessions:
+
+  - id: registration
+    type: registration
+    title:
+      en: "Registration & morning coffee"
+    start_at: "2027-09-12T08:30:00+00:00"
+    end_at: "2027-09-12T09:00:00+00:00"
+
+  - id: opening
+    type: other
+    title:
+      en: "Opening words"
+    description:
+      en: "Why we're here, how the day works, where the coffee is."
+    speakers: [hjordis-aradottir]
+    start_at: "2027-09-12T09:00:00+00:00"
+    end_at: "2027-09-12T09:15:00+00:00"
+
+  - id: keynote-morning
+    type: keynote
+    title:
+      en: "What ten years of remote teams taught me about presence"
+    description:
+      en: "A reflection on synchronous and asynchronous work, the loss and recovery of incidental conversation, and what we still get wrong about distributed engineering culture."
+    speakers: [siobhan-doyle]
+    start_at: "2027-09-12T09:15:00+00:00"
+    end_at: "2027-09-12T10:00:00+00:00"
+
+  - id: talk-2
+    type: talk
+    title:
+      en: "The cost of context: writing for engineers who weren't in the meeting"
+    description:
+      en: "How a 600-engineer org rebuilt its written culture from the ADR up — what worked, what was theatre, what we abandoned."
+    speakers: [matias-perez]
+    start_at: "2027-09-12T10:15:00+00:00"
+    end_at: "2027-09-12T11:00:00+00:00"
+
+  - id: coffee-1
+    type: break
+    title:
+      en: "Coffee break"
+    start_at: "2027-09-12T11:00:00+00:00"
+    end_at: "2027-09-12T11:30:00+00:00"
+
+  - id: talk-3
+    type: talk
+    title:
+      en: "On-call as a team sport"
+    description:
+      en: "What changes when on-call rotations include junior engineers from day one. A two-year experiment with measurable outcomes and a few mistakes worth telling."
+    speakers: [aoife-greene]
+    start_at: "2027-09-12T11:30:00+00:00"
+    end_at: "2027-09-12T12:15:00+00:00"
+
+  - id: talk-4
+    type: talk
+    title:
+      en: "Hiring for the team you have, not the team you wish you had"
+    description:
+      en: "A close look at the gap between job descriptions and what teams actually need, and what hiring panels keep failing to assess."
+    speakers: [tomas-jonsson]
+    start_at: "2027-09-12T12:15:00+00:00"
+    end_at: "2027-09-12T13:00:00+00:00"
+
+  - id: lunch
+    type: lunch
+    title:
+      en: "Lunch (provided)"
+    description:
+      en: "Catered by Matur og Drykkur. Vegetarian, vegan, and gluten-free options. Special diets requested at registration."
+    start_at: "2027-09-12T13:00:00+00:00"
+    end_at: "2027-09-12T14:15:00+00:00"
+
+  - id: talk-5
+    type: talk
+    title:
+      en: "Migrations are not projects: a five-year story"
+    description:
+      en: "Moving a monolith to services without freezing product work. A retrospective from someone who has now done it three times — and still wouldn't necessarily recommend it."
+    speakers: [emma-lindqvist]
+    start_at: "2027-09-12T14:15:00+00:00"
+    end_at: "2027-09-12T15:00:00+00:00"
+
+  - id: talk-6
+    type: talk
+    title:
+      en: "What I changed my mind about in 2026"
+    description:
+      en: "A short personal talk: positions held for years, abandoned in months, and what generated the change. An exercise in changing one's mind in public."
+    speakers: [karim-said]
+    start_at: "2027-09-12T15:00:00+00:00"
+    end_at: "2027-09-12T15:30:00+00:00"
+
+  - id: coffee-2
+    type: break
+    title:
+      en: "Coffee break"
+    start_at: "2027-09-12T15:30:00+00:00"
+    end_at: "2027-09-12T16:00:00+00:00"
+
+  - id: panel
+    type: panel
+    title:
+      en: "Engineering culture, five years from now"
+    description:
+      en: "A moderated panel: what stays, what changes, what we should be skeptical of. Four perspectives, no slides, audience questions in the second half."
+    speakers: [siobhan-doyle, aoife-greene, emma-lindqvist, karim-said]
+    start_at: "2027-09-12T16:00:00+00:00"
+    end_at: "2027-09-12T17:00:00+00:00"
+
+  - id: closing
+    type: other
+    title:
+      en: "Closing words"
+    speakers: [hjordis-aradottir]
+    start_at: "2027-09-12T17:00:00+00:00"
+    end_at: "2027-09-12T17:15:00+00:00"
+
+  - id: reception
+    type: networking
+    title:
+      en: "Reception (drinks & conversation)"
+    description:
+      en: "An informal hour at Harpa's foyer. Drinks and snacks provided. No pressure to stay; no pressure to network."
+    start_at: "2027-09-12T17:15:00+00:00"
+    end_at: "2027-09-12T18:00:00+00:00"

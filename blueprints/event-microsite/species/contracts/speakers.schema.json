@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://event-microsite.blueprints/schemas/speakers.schema.json",
+  "title": "Speakers",
+  "description": "Speakers/hosts/performers for the event. Optional — empty array means the section is omitted.",
+  "type": "object",
+  "required": ["speakers"],
+  "properties": {
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "bio"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "role": { "$ref": "#/$defs/i18nString" },
+          "company": { "type": "string" },
+          "photo": {
+            "type": "string",
+            "description": "Path relative to instance/, e.g. 'photos/jane-smith.webp'."
+          },
+          "bio": { "$ref": "#/$defs/i18nString" },
+          "social": {
+            "type": "object",
+            "properties": {
+              "twitter": { "type": "string" },
+              "linkedin": { "type": "string" },
+              "github": { "type": "string" },
+              "website": { "type": "string", "format": "uri" }
+            }
+          },
+          "featured": {
+            "type": "boolean",
+            "description": "Optional flag for emphasizing keynote speakers. Used by stack/components.md, not capabilities."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "i18nString": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

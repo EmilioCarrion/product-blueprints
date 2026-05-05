@@ -1,0 +1,47 @@
+# Lighthouse thresholds for SaaS landing
+#
+# Stricter than restaurant blueprint. A landing page has less excuse for
+# slowness — it's marketing, not content.
+
+mobile:
+  performance: 95
+  accessibility: 95
+  best_practices: 95
+  seo: 95
+
+  metrics:
+    largest_contentful_paint_ms: 2000
+    first_contentful_paint_ms: 1500
+    cumulative_layout_shift: 0.05
+    total_blocking_time_ms: 100
+    speed_index_ms: 3000
+
+  resource_budgets:
+    first_party_js_kb_gzipped: 50
+    first_party_css_kb_gzipped: 20
+    image_kb_per_page: 500
+
+desktop:
+  performance: 98
+  accessibility: 95
+  best_practices: 95
+  seo: 95
+
+  metrics:
+    largest_contentful_paint_ms: 1200
+    first_contentful_paint_ms: 1000
+    cumulative_layout_shift: 0.05
+    total_blocking_time_ms: 50
+
+pages_to_check:
+  - path: "/"
+    label: "landing"
+  - path: "/privacy"
+    label: "privacy"
+
+notes: |
+  - Test against production build (`astro build`), not dev server.
+  - For multi-locale instances, run on default locale; if non-default
+    locale shows worse results, include in report.
+  - If a threshold is missed, regeneration report includes: threshold,
+    measured, one-line hypothesis on cause.

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://saas-landing.blueprints/schemas/social-proof.schema.json",
+  "title": "Social proof",
+  "description": "Social proof artifacts: customer logos, testimonials, press mentions, numerical claims. Every property is optional. The species enforces: render only what is declared. Empty = section omitted, NOT placeholder content.",
+  "type": "object",
+  "properties": {
+    "customer_logos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "logo"],
+        "properties": {
+          "name": { "type": "string" },
+          "logo": {
+            "type": "string",
+            "description": "Path to logo SVG or PNG, relative to instance/."
+          },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "testimonials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["quote", "author"],
+        "properties": {
+          "quote": { "$ref": "#/$defs/i18nString" },
+          "author": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "role": { "type": "string" },
+              "company": { "type": "string" },
+              "photo": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "description": "Numerical claims. Each must be backed by a date or source for honesty.",
+      "items": {
+        "type": "object",
+        "required": ["value", "label", "as_of"],
+        "properties": {
+          "value": { "type": "string", "description": "e.g. '12,000+', '99.9%', '40 hours saved/week'." },
+          "label": { "$ref": "#/$defs/i18nString" },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "description": "Date the metric was measured. Renders subtly on the page or in source."
+          }
+        }
+      }
+    },
+    "press_mentions": {
+      "type": "array",
+      "description": "Real press coverage with article URL. No 'as seen in' badges without source.",
+      "items": {
+        "type": "object",
+        "required": ["outlet", "url"],
+        "properties": {
+          "outlet": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "logo": { "type": "string" },
+          "quote": { "$ref": "#/$defs/i18nString" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "i18nString": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

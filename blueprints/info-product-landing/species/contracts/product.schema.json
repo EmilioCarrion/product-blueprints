@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://info-product-landing.blueprints/schemas/product.schema.json",
+  "title": "Product",
+  "description": "Identity, audience, and outcomes of the info product. The most important file alongside brand.md and curriculum.yaml.",
+  "type": "object",
+  "required": ["name", "format", "tagline", "audience", "outcomes", "instructor", "primary_cta"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Product name. Not translated."
+    },
+    "tagline": {
+      "$ref": "#/$defs/i18nString",
+      "description": "One-sentence positioning."
+    },
+    "format": {
+      "type": "string",
+      "enum": ["self-paced-course", "cohort-course", "book", "paid-newsletter", "workshop-series", "membership"],
+      "description": "Used to choose appropriate JSON-LD schema (Course, Book, Product) and to render format-aware copy."
+    },
+    "format_details": {
+      "type": "object",
+      "description": "Optional concrete details about the format.",
+      "properties": {
+        "duration": {
+          "$ref": "#/$defs/i18nString",
+          "description": "e.g. '6 hours of video', '8 weeks', '240 pages'."
+        },
+        "delivery": {
+          "$ref": "#/$defs/i18nString",
+          "description": "e.g. 'Self-paced video lessons + exercises', 'Live weekly sessions on Zoom', 'PDF + EPUB'."
+        },
+        "access": {
+          "$ref": "#/$defs/i18nString",
+          "description": "e.g. 'Lifetime access', '12 months', 'Cohort runs Sept-Nov 2027'."
+        },
+        "next_cohort_start": {
+          "type": "string",
+          "format": "date",
+          "description": "For cohort-courses. Used in JSON-LD startDate and in copy."
+        }
+      }
+    },
+    "audience": {
+      "type": "object",
+      "required": ["fit"],
+      "properties": {
+        "fit": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Who this is FOR. Concrete: 'senior engineers who write design docs nobody reads', not 'modern professionals'."
+        },
+        "not_fit": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Who this is NOT for. Helps disqualification. Strongly recommended."
+        },
+        "prerequisites": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Optional knowledge/experience expected."
+        }
+      }
+    },
+    "outcomes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 7,
+      "description": "What the student will be able to DO after. Verbs, not adjectives.",
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "text": { "$ref": "#/$defs/i18nString" }
+        }
+      }
+    },
+    "instructor": {
+      "type": "object",
+      "required": ["name", "bio"],
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "$ref": "#/$defs/i18nString" },
+        "company": { "type": "string" },
+        "photo": {
+          "type": "string",
+          "description": "Path relative to instance/, e.g. 'photos/instructor.webp'."
+        },
+        "bio": {
+          "$ref": "#/$defs/i18nString",
+          "description": "2-4 sentences. Specific credibility markers."
+        },
+        "personal_note": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Optional first-person note: 'Why I made this'. 2-3 sentences."
+        },
+        "social": {
+          "type": "object",
+          "properties": {
+            "twitter": { "type": "string" },
+            "linkedin": { "type": "string" },
+            "github": { "type": "string" },
+            "website": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+    "primary_cta": {
+      "type": "object",
+      "required": ["label", "destination"],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Verb-led action: 'Enroll for $99', 'Get the book', 'Join the next cohort'."
+        },
+        "destination": {
+          "type": "string",
+          "description": "External checkout URL, OR an anchor link (e.g. '#pricing') if multiple tiers exist.",
+          "oneOf": [
+            { "format": "uri" },
+            { "pattern": "^#[a-z0-9-]+$" }
+          ]
+        }
+      }
+    },
+    "preview_video": {
+      "type": "object",
+      "description": "Optional promo video. Must be opt-in playback, never autoplay.",
+      "properties": {
+        "provider": { "type": "string", "enum": ["vimeo", "youtube", "link"] },
+        "url": { "type": "string", "format": "uri" },
+        "thumbnail": { "type": "string" },
+        "duration_seconds": { "type": "integer" }
+      }
+    },
+    "money_back": {
+      "type": "object",
+      "description": "Optional money-back guarantee.",
+      "properties": {
+        "offered": { "type": "boolean" },
+        "days": { "type": "integer", "minimum": 1 },
+        "terms": {
+          "$ref": "#/$defs/i18nString",
+          "description": "Plain-language explanation of the refund terms."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "i18nString": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}
